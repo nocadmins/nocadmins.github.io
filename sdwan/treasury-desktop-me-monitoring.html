@@ -1,0 +1,1572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treasury Desktop Monitoring</title>
+<link rel="stylesheet" href="../css/all-in-one.css">
+   <link rel="stylesheet" href="../css/bootstrap-icons.min.css">
+<style>
+:root {
+  --navy:#17365d;
+  --blue:#245b9e;
+  --bg:#f4f7fb;
+  --line:#e2e8f0;
+  --text:#1f2937;
+  --muted:#64748b;
+  --green:#137a4b;
+  --red:#b42318;
+  --amber:#9a6700;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+.page {
+ /* max-width:1700px;
+  margin:auto;
+  padding:22px;*/
+}
+
+.topbar {
+  background:linear-gradient(115deg,#17365d,#245b9e);
+  color:white;
+  border-radius:13px;
+  padding:22px 24px;
+  margin-bottom:18px;
+}
+
+.topbar h1 {
+  margin:0 0 6px;
+  font-size:23px;
+}
+
+.topbar p {
+  margin:0;
+  color:#dbeafe;
+  font-size:13px;
+}
+
+.panel {
+ /* background:white;*/
+ 
+ padding:5px;
+  margin-bottom:10px;
+}
+
+.filters {
+  display:grid;
+  grid-template-columns: 3fr 1fr 1fr 2fr;
+    gap: 13px;
+    align-items: end;
+}
+
+label {
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  color:#475569;
+  margin-bottom:7px;
+}
+
+select,input,textarea {
+  width:auto;
+  min-width:0;
+  height:35px;
+  border:1px solid #cbd5e1;
+  border-radius:7px;
+  padding:0 10px;
+  background:white;
+  color:var(--text);
+  font-size:12px;
+  outline:none;
+}
+
+select:focus,input:focus,textarea:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(36,91,158,.12);
+}
+
+button {
+  border:0;
+  border-radius:7px;
+  padding:9px 14px;
+  background:var(--primary);
+  color:white;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+button:hover { background:var(--navy); }
+button:disabled { opacity:.55; cursor:wait; }
+
+.btn-green { background:var(--green); }
+.btn-green:hover { background:#0c6138; }
+.btn-csv { background:#18794e; }
+.btn-grey { background:#e8eef6;color:#294a70; }
+
+.summary {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+
+.count {
+  font-size:14px;
+  font-weight:700;
+  color:var(--navy);
+}
+
+.hint,.updated,.record-info {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.search {
+  max-width:320px;
+}
+
+.toolbar {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.table-wrap {
+  width:100%;
+  overflow:auto;
+  border:1px solid var(--line);
+  border-radius:9px;
+}
+
+table {
+  width:100%;
+  min-width:1450px;
+  border-collapse:collapse;
+  font-size:12px;
+}
+
+thead th {
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:#edf2f8;
+  color:#334155;
+  text-align:left;
+  padding:12px 10px;
+  border-bottom:1px solid #d7e0eb;
+  white-space:nowrap;
+  cursor:pointer;
+  user-select:none;
+}
+
+thead th.no-sort { cursor:default; }
+
+thead th:hover { background:#e2eaf5; }
+
+tbody td {
+  padding:9px 10px;
+  border-bottom:1px solid #edf1f5;
+  vertical-align:middle;
+}
+
+tbody tr:hover td { background:#f8fbff; }
+
+.asset {
+  font-weight:700;
+  color:var(--navy);
+  white-space:nowrap;
+}
+
+.serial {
+  text-align:center;
+  color:var(--muted);
+  font-weight:700;
+}
+
+.pill {
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.yes,.available {
+  color:var(--green);
+  background:#e8f6ef;
+}
+
+.no,.unreachable {
+  color:var(--red);
+  background:#fdecec;
+}
+
+.notavailable {
+  color:var(--amber);
+  background:#fff5db;
+}
+
+.neutral {
+  color:#475569;
+  background:#eef2f6;
+}
+
+.agent-link {
+  color:var(--blue);
+  font-weight:700;
+  text-decoration:none;
+  white-space:nowrap;
+}
+
+.agent-link:hover { text-decoration:underline; }
+
+/* Operating-system details tooltip */
+.os-info-cell { position:relative; white-space:nowrap; }
+.os-info-trigger {
+  display:inline-block;
+  color:var(--blue);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+  font-weight:700;
+  border:0;
+  background:transparent;
+  padding:3px 0;
+  font:inherit;
+}
+.os-info-trigger:hover { color:var(--navy); background:transparent; }
+.os-info-tooltip {
+  position:absolute;
+  z-index:20;
+  top:calc(100% + 5px);
+  left:0;
+  min-width:230px;
+  max-width:300px;
+  padding:11px 13px;
+  background:#17365d;
+  color:#fff;
+  border-radius:8px;
+  box-shadow:0 7px 22px rgba(15,35,60,.24);
+  white-space:normal;
+  line-height:1.55;
+  font-size:11px;
+}
+.os-info-tooltip[hidden] { display:none; }
+.os-info-tooltip strong { color:#cfe3ff; }
+.os-info-tooltip a { color:#fff; text-decoration:underline; font-weight:700; }
+.os-info-tooltip .tooltip-line { margin:3px 0; }
+
+.ip-input {
+  width:135px;
+  font-family:Consolas,monospace;
+  font-weight:600;
+}
+
+.remark-input {
+  width:180px;
+}
+
+.locked-value {
+  color:#64748b;
+  white-space:nowrap;
+}
+
+.locked-row td { background:#fafbfd; }
+
+.empty,.loading,.error {
+  padding:32px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.error { color:var(--red); }
+
+.message {
+  display:none;
+  padding:10px 13px;
+  margin-bottom:13px;
+  border-radius:7px;
+  font-size:12px;
+}
+
+.message.show { display:block; }
+.message.success { background:#e8f6ef;color:#12683b; }
+.message.error { background:#fdecec;color:#a12b24; }
+.message.info { background:#eaf3fc;color:#24527e; }
+
+.table-controls {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+.page-size {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.page-size select {
+  width:auto;
+  height:32px;
+}
+
+.pagination {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:wrap;
+}
+
+.pagination button {
+  min-width:34px;
+  padding:8px 10px;
+  background:#edf2f8;
+  color:#294a70;
+}
+
+.pagination button.active {
+  background:var(--blue);
+  color:white;
+}
+
+.pagination button:disabled {
+  opacity:.4;
+}
+
+.footer {
+  margin-top:12px;
+  color:var(--muted);
+  font-size:11px;
+  text-align:right;
+}
+
+#postFrame {
+  display:none;
+}
+
+@media(max-width:1000px) {
+  .filters {
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:600px) {
+  .page { padding:10px; }
+  .filters { grid-template-columns:1fr; }
+  .search { max-width:none; }
+}
+</style>
+</head>
+
+<body>
+<div class="page-header">
+    <div class="page-header-left">
+        <i class="bi bi-pc-display"></i>
+        <div>
+            <h1>ManageEngine Updation Status</h1>
+            <p>Remote-office-wise desktop inventory, ManageEngine installation and agent health</p>
+        </div>
+    </div>
+</div>
+<main class="app-card">
+
+
+<section class="panel">
+ 
+
+  <div class="filters">
+
+    <div>
+      <label for="office">Remote Office / Branch</label>
+      <select id="office">
+        <option value="">Loading ...</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="install">ME installed</label>
+      <select id="install">
+        <option value="ALL">All</option>
+        <option value="YES">Yes</option>
+        <option value="NO">No</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="agent">WORKING STATUS</label>
+      <select id="agent">
+        <option value="ALL">All statuses</option>
+        <option value="Agent Available">Agent Available</option>
+        <option value="Agent Not Available">Agent Not Available</option>
+        <option value="Agent Not Reachable">Agent Not Reachable</option>
+        <option value="Not Listed">Not Listed</option>
+      </select>
+    </div>
+    <div>
+    <button id="loadBtn" type="button">View desktops</button>
+	<button class="btn-grey" id="refreshBtn" type="button">Refresh</button>
+	    <button class="btn-csv" id="csvBtn" type="button"> CSV</button>
+		 </div>
+  </div>
+</section>
+
+ <div id="message" class="message"></div>
+<section class="panel">
+
+  <div class="summary">
+    <div>
+      <div class="count" id="count">Select Branch</div>
+      <div class="hint" id="officeCaption"></div>
+    </div>
+
+    <input
+      class="search"
+      id="search"
+      type="search"
+      placeholder="Search asset, IP, model, serial, remarks..."
+    >
+  </div>
+
+  <div class="toolbar" style="margin-bottom:13px">
+
+    
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="no-sort">S.No.</th>
+          <th data-key="assetId">Asset ID ↕</th>
+          <th data-key="product">Product ↕</th>
+          <th data-key="make">Make ↕</th>
+          <th data-key="model">Model ↕</th>
+          <th data-key="serialNumber">Serial Number ↕</th>
+          <th data-key="operatingSystem">Operating System ↕</th>
+          <th data-key="agentStatus">Agent Working Status ↕</th>
+          <th data-key="ipAddress">IP Address ↕</th>
+          <th data-key="installStatus">Install. Status ↕</th>
+          <th class="no-sort">Remarks</th>
+          <th class="no-sort">Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="rows">
+        <tr>
+          <td colspan="12" class="empty">
+            Choose a remote office and click Load Desktops.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-controls">
+    <div class="page-size">
+      Show
+      <select id="pageSize">
+        <option value="10"selected>10</option>
+        <option value="25" >25</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+        <option value="all">All</option>
+      </select>
+      entries
+    </div>
+
+    <div class="record-info" id="recordInfo">
+      Showing 0 to 0 of 0 entries
+    </div>
+
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+  <div class="footer" id="updated"></div>
+</section>
+
+</main>
+
+<iframe id="postFrame" name="postFrame"></iframe>
+
+
+<script>
+/* =====================================================
+   CONFIGURATION
+===================================================== */
+
+const API_URL = 'https://script.google.com/macros/s/AKfycbw7yD2oh40pOFQ5yv3NZ0qAEqJcDUUEA1urB5VYqLTdDgqVH05Hkm2K4MAhsxWnRwu2rw/exec';
+
+let currentRecords = [];
+let filteredRecords = [];
+
+let currentPage = 1;
+let sortKey = 'assetId';
+let sortDirection = 1;
+
+const $ = id => document.getElementById(id);
+
+
+/* =====================================================
+   BASIC HELPERS
+===================================================== */
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+function escapeAttribute(value) {
+  return escapeHtml(value);
+}
+
+function showMessage(message, type='info') {
+  const box = $('message');
+
+  box.textContent = message;
+  box.className = 'message show ' + type;
+
+  if (type === 'success') {
+    setTimeout(() => {
+      if (box.textContent === message) {
+        box.className = 'message';
+      }
+    }, 5000);
+  }
+}
+
+function clearMessage() {
+  $('message').className = 'message';
+  $('message').textContent = '';
+}
+
+
+/* =====================================================
+   JSONP GET REQUEST
+===================================================== */
+
+function apiRequest(params) {
+  return new Promise((resolve, reject) => {
+
+    if (
+      !API_URL ||
+      API_URL.includes('PASTE_YOUR_')
+    ) {
+      reject(new Error('Please configure API_URL first.'));
+      return;
+    }
+
+    const callbackName =
+      'treasuryCallback_' +
+      Date.now() + '_' +
+      Math.floor(Math.random() * 100000);
+
+    const script = document.createElement('script');
+
+    const query = new URLSearchParams({
+      ...params,
+      callback: callbackName
+    });
+
+    let finished = false;
+
+    function cleanup() {
+      if (finished) return;
+      finished = true;
+
+      delete window[callbackName];
+      script.remove();
+    }
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error('API request timed out.'));
+    }, 30000);
+
+    window[callbackName] = data => {
+      clearTimeout(timeout);
+      cleanup();
+
+      if (!data || data.success !== true) {
+        reject(new Error(
+          data && data.error
+            ? data.error
+            : 'Invalid API response.'
+        ));
+      } else {
+        resolve(data);
+      }
+    };
+
+    script.onerror = () => {
+      clearTimeout(timeout);
+      cleanup();
+
+      reject(new Error(
+        'Unable to connect to Apps Script. Check the deployment URL and access permissions.'
+      ));
+    };
+
+    script.src =
+      API_URL +
+      (API_URL.includes('?') ? '&' : '?') +
+      query.toString();
+
+    document.body.appendChild(script);
+  });
+}
+
+
+/* =====================================================
+   UPDATE VIA FORM POST + STATUS POLLING
+===================================================== */
+
+function submitUpdate(payload) {
+  return new Promise((resolve, reject) => {
+
+    const requestId =
+      'TDM_' + Date.now() + '_' +
+      Math.floor(Math.random() * 100000);
+
+    payload.requestId = requestId;
+
+    const form = document.createElement('form');
+
+    form.method = 'POST';
+    form.action = API_URL;
+    form.target = 'postFrame';
+    form.style.display = 'none';
+
+    const field = document.createElement('input');
+
+    field.type = 'hidden';
+    field.name = 'payload';
+    field.value = JSON.stringify(payload);
+
+    form.appendChild(field);
+    document.body.appendChild(form);
+
+    form.submit();
+    form.remove();
+
+    let attempts = 0;
+
+    const maxAttempts = 45;
+
+    function poll() {
+      attempts++;
+
+      apiRequest({
+        action: 'updateStatus',
+        requestId: requestId
+      }).then(data => {
+
+        if (data.ready && data.result) {
+          if (data.result.success) {
+            resolve(data.result);
+          } else {
+            reject(new Error(
+              data.result.error || 'Update failed.'
+            ));
+          }
+
+          return;
+        }
+
+        if (attempts >= maxAttempts) {
+          reject(new Error(
+            'Update confirmation timed out. Refresh the records before retrying.'
+          ));
+          return;
+        }
+
+        setTimeout(poll, 1000);
+
+      }).catch(error => {
+
+        if (attempts >= maxAttempts) {
+          reject(error);
+        } else {
+          setTimeout(poll, 1000);
+        }
+
+      });
+    }
+
+    setTimeout(poll, 1000);
+  });
+}
+
+
+/* =====================================================
+   LOAD OFFICES
+===================================================== */
+
+async function loadOffices() {
+  try {
+    const data = await apiRequest({
+      action: 'offices'
+    });
+
+    const select = $('office');
+
+    select.innerHTML =
+      '<option value="">Select Remote Office</option>';
+
+    (data.offices || []).forEach(office => {
+      const option = document.createElement('option');
+
+      option.value = office;
+      option.textContent = office;
+
+      select.appendChild(option);
+    });
+
+  } catch (error) {
+    $('office').innerHTML =
+      '<option value="">Unable to load offices</option>';
+
+    showMessage(error.message, 'error');
+  }
+}
+
+
+/* =====================================================
+   LOAD DEVICES
+===================================================== */
+
+async function loadDevices() {
+  const office = $('office').value;
+
+  if (!office) {
+    showMessage('Please select a remote office.', 'error');
+    return;
+  }
+
+  $('loadBtn').disabled = true;
+  $('loadBtn').textContent = 'Loading...';
+
+  $('count').textContent = 'Fetching desktop records...';
+
+  $('rows').innerHTML =
+    '<tr><td colspan="12" class="loading">Loading records...</td></tr>';
+
+  try {
+    const data = await apiRequest({
+      action: 'devices',
+      office: office,
+      installStatus: $('install').value,
+      agentStatus: $('agent').value
+    });
+
+    currentRecords = data.records || [];
+
+    currentPage = 1;
+
+    $('officeCaption').textContent = data.office || '';
+
+    $('updated').textContent = data.generatedAt
+      ? 'Last refreshed: ' + new Date(data.generatedAt).toLocaleString()
+      : '';
+
+    updateStatistics();
+    renderTable();
+
+    showMessage(
+      currentRecords.length + ' desktop record(s) loaded.',
+      'success'
+    );
+
+  } catch (error) {
+    $('rows').innerHTML =
+      '<tr><td colspan="12" class="error">' +
+      escapeHtml(error.message) +
+      '</td></tr>';
+
+    $('count').textContent = 'Unable to load records';
+
+    showMessage(error.message, 'error');
+
+  } finally {
+    $('loadBtn').disabled = false;
+    $('loadBtn').textContent = 'View Desktops';
+  }
+}
+
+
+/* =====================================================
+   STATUS PILL
+===================================================== */
+
+function pill(value, type) {
+  const v = String(value || '').trim();
+  let cls = 'neutral';
+
+  if (type === 'install') {
+    if (v.toLowerCase() === 'yes') cls = 'yes';
+    else if (v.toLowerCase() === 'no') cls = 'no';
+  }
+
+  if (type === 'agent') {
+    if (v === 'Agent Available') cls = 'available';
+    else if (v === 'Agent Not Reachable') cls = 'unreachable';
+    else if (v === 'Agent Not Available') cls = 'notavailable';
+  }
+
+  return '<span class="pill ' + cls + '">' +
+    escapeHtml(v || 'Not Listed') +
+    '</span>';
+}
+
+
+/* =====================================================
+   IP VALIDATION
+===================================================== */
+
+function isValidIPv4(ip) {
+  const parts = String(ip).split('.');
+
+  if (parts.length !== 4) return false;
+
+  return parts.every(part => {
+    if (!/^\d{1,3}$/.test(part)) return false;
+
+    const value = Number(part);
+
+    return value >= 0 && value <= 255;
+  });
+}
+
+
+/*
+ * Find the IP prefix from another desktop in the same
+ * remote office code.
+ */
+function getOfficeIPPrefix(device) {
+  const officeCode = String(
+    device.officeCode || ''
+  ).trim().toLowerCase();
+
+  if (!officeCode) return '';
+
+  const match = currentRecords.find(item => {
+    if (
+      String(item.assetId) === String(device.assetId)
+    ) {
+      return false;
+    }
+
+    return String(item.officeCode || '')
+      .trim()
+      .toLowerCase() === officeCode &&
+      isValidIPv4(item.ipAddress);
+  });
+
+  if (!match) return '';
+
+  return match.ipAddress
+    .split('.')
+    .slice(0, 3)
+    .join('.') + '.';
+}
+
+
+/*
+ * IP input:
+ * - With office prefix: only last octet is editable.
+ * - Without office prefix: complete IPv4 can be entered.
+ * - Reject spaces, letters and special characters.
+ * - Keep prefix and dots if user tries to delete them.
+ */
+function attachIPValidation(input, prefix) {
+
+  if (prefix) {
+    input.value = prefix +
+      String(input.value || '').replace(
+        new RegExp('^' + prefix.replace(/\./g, '\\.'), 'g'),
+        ''
+      ).replace(/\D/g, '').slice(0, 3);
+  }
+
+  input.addEventListener('focus', function() {
+    if (prefix) {
+      if (!this.value.startsWith(prefix)) {
+        this.value = prefix;
+      }
+
+      this.setSelectionRange(
+        this.value.length,
+        this.value.length
+      );
+    }
+  });
+
+  input.addEventListener('keydown', function(event) {
+    if (
+      event.ctrlKey ||
+      event.metaKey ||
+      [
+        'Tab',
+        'ArrowLeft',
+        'ArrowRight',
+        'Home',
+        'End'
+      ].includes(event.key)
+    ) {
+      if (
+        prefix &&
+        this.selectionStart < prefix.length &&
+        !event.ctrlKey &&
+        !event.metaKey
+      ) {
+        event.preventDefault();
+      }
+
+      return;
+    }
+
+    if (
+      event.key === 'Backspace' ||
+      event.key === 'Delete'
+    ) {
+      if (
+        prefix &&
+        this.selectionStart <= prefix.length
+      ) {
+        event.preventDefault();
+      }
+
+      return;
+    }
+
+    if (!/^[0-9.]$/.test(event.key)) {
+      event.preventDefault();
+      return;
+    }
+
+    if (
+      prefix &&
+      (
+        event.key === '.' ||
+        this.selectionStart < prefix.length
+      )
+    ) {
+      event.preventDefault();
+    }
+  });
+
+  input.addEventListener('input', function() {
+
+    let value = this.value;
+
+    if (prefix) {
+      let last = '';
+
+      if (value.startsWith(prefix)) {
+        last = value.substring(prefix.length);
+      } else {
+        last = value.substring(
+          value.lastIndexOf('.') + 1
+        );
+      }
+
+      last = last.replace(/\D/g, '').slice(0, 3);
+
+      value = prefix + last;
+
+    } else {
+      value = value.replace(/[^0-9.]/g, '').slice(0, 15);
+    }
+
+    this.value = value;
+
+    this.setSelectionRange(
+      value.length,
+      value.length
+    );
+  });
+
+  if (prefix) {
+    input.setSelectionRange(
+      input.value.length,
+      input.value.length
+    );
+  }
+}
+
+
+/* =====================================================
+   FILTER, SORT AND SEARCH
+===================================================== */
+
+function prepareFilteredRecords() {
+  const query = $('search').value.trim().toLowerCase();
+
+  filteredRecords = currentRecords.filter(record => {
+
+    const text = [
+      record.assetId,
+      record.product,
+      record.make,
+      record.model,
+      record.serialNumber,
+      record.ipAddress,
+      record.processorArchitecture,
+      record.operatingSystem,
+      record.agentType,
+      record.installStatus,
+      record.agentStatus,
+      record.remark,
+      record.office,
+      record.officeCode
+    ].join(' ').toLowerCase();
+
+    return text.includes(query);
+  });
+
+  filteredRecords.sort((a, b) => {
+    const first = String(a[sortKey] ?? '').toLowerCase();
+    const second = String(b[sortKey] ?? '').toLowerCase();
+
+    return first.localeCompare(second, undefined, {
+      numeric: true,
+      sensitivity: 'base'
+    }) * sortDirection;
+  });
+}
+
+
+/* =====================================================
+   TABLE RENDER
+===================================================== */
+
+function renderTable() {
+  prepareFilteredRecords();
+
+  const total = filteredRecords.length;
+
+  const sizeValue = $('pageSize').value;
+
+  const pageSize = sizeValue === 'all'
+    ? Math.max(total, 1)
+    : Number(sizeValue);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(total / pageSize)
+  );
+
+  currentPage = Math.min(currentPage, totalPages);
+
+  const start = (currentPage - 1) * pageSize;
+  const end = Math.min(start + pageSize, total);
+
+  const records = filteredRecords.slice(start, end);
+
+  const tbody = $('rows');
+
+  if (!records.length) {
+    tbody.innerHTML =
+      '<tr><td colspan="12" class="empty">' +
+      'No matching desktop records found.' +
+      '</td></tr>';
+
+  } else {
+    tbody.innerHTML = records.map((r, index) => {
+
+      const locked = Boolean(r.locked);
+
+      const prefix = getOfficeIPPrefix(r);
+
+      const ipValue = r.ipAddress || prefix;
+
+
+      const ipCell = locked
+        ? '<span class="locked-value">' +
+          escapeHtml(r.ipAddress || '-') +
+          '</span>'
+        : '<input type="text" class="ip-input" maxlength="15" ' +
+          'autocomplete="off" value="' +
+          escapeAttribute(ipValue) +
+          '" placeholder="IPv4 address">';
+
+      const installCell = locked
+        ? pill(r.installStatus, 'install')
+        : '<select class="install-input">' +
+          '<option value="Yes"' +
+          (String(r.installStatus).toLowerCase() === 'yes' ? ' selected' : '') +
+          '>Yes</option>' +
+          '<option value="No"' +
+          (String(r.installStatus).toLowerCase() === 'no' ? ' selected' : '') +
+          '>No</option>' +
+          '</select>';
+
+      const remarkCell = locked
+        ? '<span class="locked-value">' +
+          escapeHtml(r.remark || '-') +
+          '</span>'
+        : '<input type="text" class="remark-input" maxlength="250" ' +
+          'value="' + escapeAttribute(r.remark || '') +
+          '" placeholder="Enter remarks">';
+
+      const actionCell = locked
+        ? '<span class="pill neutral">Locked</span>'
+        : '<button type="button" class="btn-green update-btn">Update</button>';
+
+      return `
+        <tr class="${locked ? 'locked-row' : ''}"
+            data-asset="${escapeAttribute(r.assetId)}">
+
+          <td class="serial">${start + index + 1}</td>
+          <td class="asset">${escapeHtml(r.assetId)}</td>
+          <td>${escapeHtml(r.product || '-')}</td>
+          <td>${escapeHtml(r.make || '-')}</td>
+          <td>${escapeHtml(r.model || '-')}</td>
+          <td>${escapeHtml(r.serialNumber || '-')}</td>
+          <td class="os-info-cell">
+            <span class="os-info-trigger" role="button" tabindex="0"
+                  aria-expanded="false" title="Click to view processor and agent details">
+              ${escapeHtml(r.operatingSystem || 'Not Listed')}
+            </span>
+            <div class="os-info-tooltip" hidden>
+              <div class="tooltip-line"><strong>Processor Architecture:</strong> ${escapeHtml(r.processorArchitecture || 'Not Listed')}</div>
+              <div class="tooltip-line"><strong>Agent:</strong> ${escapeHtml(r.agentType || 'Not Listed')}</div>
+              <div class="tooltip-line"><strong>ME Agent :</strong> ${r.agentUrl
+                ? '<a href="' + escapeAttribute(r.agentUrl) + '" target="_blank" rel="noopener noreferrer"> Agent for ' + escapeHtml(r.agentType || 'Agent') + '</a>'
+                : 'Not configured'}
+              </div>
+            </div>
+          </td>
+          <td>${pill(r.agentStatus, 'agent')}</td>
+          <td>${ipCell}</td>
+          <td>${installCell}</td>
+          <td>${remarkCell}</td>
+          <td>${actionCell}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // Attach IP validation to newly rendered inputs.
+  tbody.querySelectorAll('.ip-input').forEach(input => {
+    const asset = input.closest('tr').dataset.asset;
+
+    const record = currentRecords.find(
+      r => String(r.assetId) === String(asset)
+    );
+
+    if (record) {
+      attachIPValidation(
+        input,
+        getOfficeIPPrefix(record)
+      );
+    }
+  });
+
+  tbody.querySelectorAll('.update-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const asset = button.closest('tr').dataset.asset;
+      updateDevice(asset, button);
+    });
+  });
+
+  // Click the underlined Operating System value to show details.
+  tbody.querySelectorAll('.os-info-trigger').forEach(trigger => {
+    const toggleTooltip = event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const cell = trigger.closest('.os-info-cell');
+      const tooltip = cell.querySelector('.os-info-tooltip');
+      const willOpen = tooltip.hidden;
+
+      tbody.querySelectorAll('.os-info-tooltip').forEach(item => item.hidden = true);
+      tbody.querySelectorAll('.os-info-trigger').forEach(item => item.setAttribute('aria-expanded', 'false'));
+
+      tooltip.hidden = !willOpen;
+      trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    };
+
+    trigger.addEventListener('click', toggleTooltip);
+    trigger.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') toggleTooltip(event);
+    });
+  });
+
+  $('count').textContent =
+    'Showing ' + total + ' of ' +
+    currentRecords.length + ' desktop(s)';
+
+  $('recordInfo').textContent = total
+    ? 'Showing ' + (start + 1) + ' to ' + end +
+      ' of ' + total + ' entries'
+    : 'Showing 0 to 0 of 0 entries';
+
+  renderPagination(totalPages);
+}
+
+
+/* =====================================================
+   PAGINATION
+===================================================== */
+
+function renderPagination(totalPages) {
+  const container = $('pagination');
+
+  let html =
+    '<button type="button" data-page="prev" ' +
+    (currentPage === 1 ? 'disabled' : '') +
+    '>Previous</button>';
+
+  let pages = [];
+
+  if (totalPages <= 7) {
+    for (let i = 1; i <= totalPages; i++) {
+      pages.push(i);
+    }
+
+  } else {
+    pages.push(1);
+
+    const from = Math.max(2, currentPage - 2);
+    const to = Math.min(totalPages - 1, currentPage + 2);
+
+    if (from > 2) pages.push('...');
+
+    for (let i = from; i <= to; i++) {
+      pages.push(i);
+    }
+
+    if (to < totalPages - 1) pages.push('...');
+
+    pages.push(totalPages);
+  }
+
+  pages.forEach(page => {
+    if (page === '...') {
+      html += '<span>…</span>';
+
+    } else {
+      html +=
+        '<button type="button" data-page="' + page +
+        '" class="' +
+        (currentPage === page ? 'active' : '') +
+        '">' + page + '</button>';
+    }
+  });
+
+  html +=
+    '<button type="button" data-page="next" ' +
+    (currentPage === totalPages ? 'disabled' : '') +
+    '>Next</button>';
+
+  container.innerHTML = html;
+
+  container.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+
+      const page = button.dataset.page;
+
+      if (page === 'prev') currentPage--;
+      else if (page === 'next') currentPage++;
+      else currentPage = Number(page);
+
+      renderTable();
+    });
+  });
+}
+
+
+/* =====================================================
+   UPDATE DEVICE
+===================================================== */
+
+async function updateDevice(assetId, button) {
+  const record = currentRecords.find(
+    r => String(r.assetId) === String(assetId)
+  );
+
+  if (!record) return;
+
+  if (record.locked) {
+    showMessage('This asset is already locked.', 'error');
+    return;
+  }
+
+  const row = button.closest('tr');
+
+  const ipInput = row.querySelector('.ip-input');
+
+  const ipAddress = ipInput.value.trim();
+
+  const installation = row.querySelector(
+    '.install-input'
+  ).value;
+
+  const remark = row.querySelector(
+    '.remark-input'
+  ).value.trim();
+
+  if (!ipAddress) {
+    showMessage(
+      'IP Address cannot be blank for ' + assetId,
+      'error'
+    );
+
+    ipInput.focus();
+    return;
+  }
+
+  if (!isValidIPv4(ipAddress)) {
+    showMessage(
+      'Please enter a valid IPv4 address for ' + assetId,
+      'error'
+    );
+
+    ipInput.focus();
+    return;
+  }
+
+  if (remark.length > 250) {
+    showMessage('Remarks cannot exceed 250 characters.', 'error');
+    return;
+  }
+
+  if (!confirm(
+    'Confirm desktop update?\n\n' +
+    'Asset ID: ' + assetId + '\n' +
+    'IP Address: ' + ipAddress + '\n' +
+    'ME Installation: ' + installation + '\n' +
+    'Remarks: ' + (remark || 'None') +
+    '\n\nThe record will be locked after successful update.'
+  )) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Updating...';
+
+  try {
+    const result = await submitUpdate({
+      action: 'update',
+      assetId: assetId,
+      ipAddress: ipAddress,
+      installation: installation,
+      remark: remark
+    });
+
+    record.ipAddress = result.ipAddress;
+    record.installStatus = result.installation;
+    record.remark = result.remark || '';
+    record.locked = true;
+
+    updateStatistics();
+    renderTable();
+
+    showMessage(
+      'Asset ' + assetId +
+      ' updated successfully and locked.',
+      'success'
+    );
+
+  } catch (error) {
+    button.disabled = false;
+    button.textContent = 'Update';
+
+    showMessage(error.message, 'error');
+  }
+}
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+function updateStatistics() {
+  const total = currentRecords.length;
+
+  const installed = currentRecords.filter(
+    r => String(r.installStatus).toLowerCase() === 'yes'
+  ).length;
+
+  const notInstalled = currentRecords.filter(
+    r => String(r.installStatus).toLowerCase() === 'no'
+  ).length;
+
+  const locked = currentRecords.filter(
+    r => r.locked
+  ).length;
+
+  $('count').textContent =
+    total + ' desktop(s) loaded | ' +
+    installed + ' installed | ' +
+    notInstalled + ' not installed | ' +
+    locked + ' locked';
+}
+
+
+/* =====================================================
+   CSV EXPORT
+===================================================== */
+
+function csvEscape(value) {
+  return '"' +
+    String(value ?? '').replace(/"/g, '""') +
+    '"';
+}
+
+function downloadCSV() {
+  prepareFilteredRecords();
+
+  if (!filteredRecords.length) {
+    showMessage('No records available for CSV export.', 'error');
+    return;
+  }
+
+  const headers = [
+    'S.No.',
+    'Asset ID',
+    'Product',
+    'Make',
+    'Model',
+    'Serial Number',
+    'Processor Architecture',
+    'Operating System',
+    'Agent Type',
+    'Agent Download URL',
+    'IP Address',
+    'ME Installation',
+    'Agent Working Status',
+    'Remarks'
+  ];
+
+  const rows = filteredRecords.map((r, index) => [
+    index + 1,
+    r.assetId,
+    r.product,
+    r.make,
+    r.model,
+    r.serialNumber,
+    r.processorArchitecture,
+    r.operatingSystem,
+    r.agentType,
+    r.agentUrl,
+    r.ipAddress,
+    r.installStatus,
+    r.agentStatus,
+    r.remark
+  ]);
+
+  const csv = [headers, ...rows]
+    .map(row => row.map(csvEscape).join(','))
+    .join('\r\n');
+
+  const blob = new Blob(
+    ['\uFEFF' + csv],
+    { type:'text/csv;charset=utf-8;' }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download =
+    'Treasury_Desktop_Monitoring_' +
+    new Date().toISOString().slice(0, 10) +
+    '.csv';
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+
+/* =====================================================
+   EVENT HANDLERS
+===================================================== */
+
+$('loadBtn').addEventListener('click', loadDevices);
+
+$('refreshBtn').addEventListener('click', loadDevices);
+
+$('install').addEventListener('change', () => {
+  if ($('office').value) loadDevices();
+});
+
+$('agent').addEventListener('change', () => {
+  if ($('office').value) loadDevices();
+});
+
+$('search').addEventListener('input', () => {
+  currentPage = 1;
+  renderTable();
+});
+
+$('pageSize').addEventListener('change', () => {
+  currentPage = 1;
+  renderTable();
+});
+
+$('csvBtn').addEventListener('click', downloadCSV);
+
+document.addEventListener('click', event => {
+  if (!event.target.closest('.os-info-cell')) {
+    document.querySelectorAll('.os-info-tooltip').forEach(item => item.hidden = true);
+    document.querySelectorAll('.os-info-trigger').forEach(item => item.setAttribute('aria-expanded', 'false'));
+  }
+});
+
+document.querySelectorAll('thead th[data-key]').forEach(th => {
+  th.addEventListener('click', () => {
+
+    const key = th.dataset.key;
+
+    if (sortKey === key) {
+      sortDirection *= -1;
+    } else {
+      sortKey = key;
+      sortDirection = 1;
+    }
+
+    currentPage = 1;
+    renderTable();
+  });
+});
+
+
+/* =====================================================
+   START APPLICATION
+===================================================== */
+
+loadOffices();
+
+</script>
+</body>
+</html>
