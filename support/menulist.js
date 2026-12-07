@@ -75,7 +75,7 @@ window.HELP_MENU = [
     file: "help/treasury-sdwan-troubleshoot-guide.html"
   },
    {
-    topicId: "ManageEngine-SOP",
+    topicId: "ManageEngine-installation-instruction",
     mainMenu: "ManageEngine",
     subMenu: " Installation SOP",
     topicTitle: "ManageEngine-Installation-Instructions",
@@ -86,7 +86,7 @@ window.HELP_MENU = [
     file: "help/mamage-engine--installation-instruction.html"
   },
  {
-    topicId: "ManageEngine-SOP1",
+    topicId: "ManageEngine-Windows-SOP",
     mainMenu: "ManageEngine",
     subMenu: " Installation SOP",
     topicTitle: "ManageEngine-Windows-SOP",
@@ -98,7 +98,7 @@ window.HELP_MENU = [
   },
 
    {
-    topicId: "ManageEngine-SOP2",
+    topicId: "ManageEngine-Linux-SOP",
     mainMenu: "ManageEngine",
     subMenu: " Installation SOP",
     topicTitle: "ManageEngine-Linux-SOP",
