@@ -86,7 +86,7 @@ window.HELP_MENU = [
     file: "help/mamage-engine--installation-instruction.html"
   },
  {
-    topicId: "ManageEngine-Windows-SOP",
+    topicId: "ManageEngine-SOP",
     mainMenu: "ManageEngine",
     subMenu: " Installation SOP",
     topicTitle: "ManageEngine-Windows-SOP",
@@ -98,7 +98,7 @@ window.HELP_MENU = [
   },
 
    {
-    topicId: "ManageEngine-Linux-SOP",
+    topicId: "ManageEngine-SOP2",
     mainMenu: "ManageEngine",
     subMenu: " Installation SOP",
     topicTitle: "ManageEngine-Linux-SOP",
