@@ -91,7 +91,7 @@ window.HELP_MENU = [
     subMenu: " Installation SOP",
     topicTitle: "ManageEngine-Windows-SOP",
     mainOrder: 1,
-    subOrder: 2,
+    subOrder: 1,
     topicOrder: 7,
     contentType: "HTML",
     file: "help/ManageEngine-Windows-SOP.htm"
@@ -103,7 +103,7 @@ window.HELP_MENU = [
     subMenu: " Installation SOP",
     topicTitle: "ManageEngine-Linux-SOP",
     mainOrder: 1,
-    subOrder: 3,
+    subOrder: 1,
     topicOrder: 8,
     contentType: "HTML",
     file: "help/ManageEngine-Linux-SOP.htm"
