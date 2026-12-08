@@ -108,6 +108,16 @@ window.HELP_MENU = [
     contentType: "HTML",
     file: "help/ManageEngine-Linux-SOP.htm"
   },
-   
+   {
+    topicId: "renaming-PC",
+    mainMenu: "IT Support & Administration",
+    subMenu: "",
+    topicTitle: "How to Rename a Windows and Linux PC – Step-by-Step Guide",
+    mainOrder: 1,
+    subOrder: 1,
+    topicOrder: 9,
+    contentType: "HTML",
+    file: "help/renaming-your-pc.html"
+  },
 
 ];
