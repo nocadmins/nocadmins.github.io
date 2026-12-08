@@ -1,0 +1,1123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Branch Device Shutdown Queue</title>
+
+<style>
+
+:root {
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --text: #182438;
+  --muted: #718096;
+  --green: #16834a;
+  --green-bg: #e8f7ee;
+  --red: #d93636;
+  --red-bg: #fff0f0;
+  --blue: #2457c5;
+  --border: #e4eaf2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.header h1 {
+  font-size: 25px;
+  margin: 0 0 7px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.live {
+  background: #e5f7ed;
+  color: #16834a;
+  border-radius: 20px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.live span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #16834a;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+/* SUMMARY */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 12px #14213b08;
+}
+
+.stat small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat h2 {
+  font-size: 29px;
+  margin: 10px 0 0;
+}
+
+.stat.red h2 {
+  color: var(--red);
+}
+
+.stat.green h2 {
+  color: var(--green);
+}
+
+.stat.blue h2 {
+  color: var(--blue);
+}
+
+/* PROGRESS */
+
+.progress-card {
+  background: var(--card);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.progress-track {
+  background: #e8edf4;
+  height: 11px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: var(--red);
+  height: 100%;
+  width: 0%;
+  border-radius: 20px;
+  transition: width .4s ease;
+}
+
+/* QUEUE HEADER */
+
+.queue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.queue-header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.refresh-info {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ROUTER GRID */
+
+.queue {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+/* ROUTER CARD */
+
+.router-unit {
+  background: white;
+  border: 1px solid #e1e8f0;
+  border-radius: 14px;
+  padding: 20px 15px;
+  text-align: center;
+  position: relative;
+  transition: all .25s ease;
+  box-shadow: 0 4px 14px #14213b0a;
+}
+
+.router-unit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px #14213b15;
+}
+
+.router-unit.confirmed {
+  border-top: 4px solid var(--red);
+}
+
+.router-unit.pending {
+  border-top: 4px solid var(--green);
+}
+
+/* ROUTER BUTTON */
+
+.router-icon-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  color: inherit;
+  padding: 0;
+  font-family: inherit;
+}
+
+.router-icon-btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 5px;
+  border-radius: 8px;
+}
+
+/* ROUTER DEVICE BODY */
+
+.router-device {
+  width: 100px;
+  height: 65px;
+  border-radius: 12px;
+  position: relative;
+  margin: 14px auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .25s ease;
+}
+
+.pending .router-device {
+  background: var(--green-bg);
+  border: 2px solid var(--green);
+  color: var(--green);
+}
+
+.confirmed .router-device {
+  background: var(--red-bg);
+  border: 2px solid var(--red);
+  color: var(--red);
+}
+
+/* ANTENNAS */
+
+.router-device::before,
+.router-device::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 22px;
+  top: -18px;
+  border-radius: 5px;
+  background: currentColor;
+}
+
+.router-device::before {
+  left: 20px;
+  transform: rotate(-18deg);
+}
+
+.router-device::after {
+  right: 20px;
+  transform: rotate(18deg);
+}
+
+/* ROUTER LIGHTS */
+
+.router-body {
+  width: 58px;
+  height: 29px;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.router-light {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pending .router-light {
+  animation: blink 1.8s infinite;
+}
+
+.confirmed .router-light {
+  opacity: .9;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .3;
+  }
+}
+
+/* BRANCH LABEL */
+
+.router-label {
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.router-status {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: .5px;
+  border-radius: 20px;
+  padding: 7px 12px;
+}
+
+.pending .router-status {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.confirmed .router-status {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.router-hint {
+  margin-top: 12px;
+  color: #8793a5;
+  font-size: 11px;
+}
+
+/* EXPANDED DETAILS */
+
+.router-details {
+  text-align: left;
+  border-top: 1px solid #e7edf3;
+  margin-top: 17px;
+  padding-top: 15px;
+  animation: reveal .25s ease;
+}
+
+.router-details[hidden] {
+  display: none;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 0;
+}
+
+.detail small {
+  color: var(--muted);
+  display: block;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.detail strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.estimate {
+  margin-top: 15px;
+  padding: 11px;
+  background: #f1f5fb;
+  border-radius: 7px;
+  font-size: 12px;
+  color: #3e587e;
+  line-height: 1.5;
+}
+
+.confirmed .estimate {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+/* EMPTY / ERROR */
+
+.empty,
+.error {
+  background: white;
+  padding: 35px;
+  text-align: center;
+  border-radius: 12px;
+  color: var(--muted);
+  grid-column: 1 / -1;
+}
+
+.error {
+  color: var(--red);
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+
+  body {
+    padding: 14px;
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .queue {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .router-unit {
+    padding: 15px 8px;
+  }
+
+  .router-device {
+    transform: scale(.9);
+  }
+
+  .router-label {
+    font-size: 16px;
+  }
+
+  .header h1 {
+    font-size: 21px;
+  }
+
+}
+
+@media(max-width:360px) {
+
+  .queue {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+
+  <div class="header">
+
+    <div>
+      <h1>Branch Device Shutdown Queue</h1>
+
+      <div class="subtitle">
+        Network Operations Center
+      </div>
+    </div>
+
+    <div class="live">
+      <span></span> LIVE MONITORING
+    </div>
+
+  </div>
+
+
+  <!-- SUMMARY -->
+
+  <div class="summary">
+
+    <div class="stat blue">
+      <small>Total Requests</small>
+      <h2 id="total">--</h2>
+    </div>
+
+    <div class="stat red">
+      <small>Shutdown Confirmed</small>
+      <h2 id="confirmed">--</h2>
+    </div>
+
+    <div class="stat green">
+      <small>Waiting Queue</small>
+      <h2 id="pending">--</h2>
+    </div>
+
+    <div class="stat">
+      <small>Estimated Queue Time</small>
+      <h2 id="eta">--</h2>
+    </div>
+
+  </div>
+
+
+  <!-- PROGRESS -->
+
+  <div class="progress-card">
+
+    <div class="progress-heading">
+
+      <strong>Shutdown Completion</strong>
+
+      <strong id="percentage">0%</strong>
+
+    </div>
+
+    <div class="progress-track">
+
+      <div
+        class="progress-fill"
+        id="progress">
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ROUTER QUEUE -->
+
+  <div class="queue-header">
+
+    <h2>Branch Device Queue</h2>
+
+    <div class="refresh-info">
+      Last updated:
+      <span id="lastUpdated">Loading...</span>
+    </div>
+
+  </div>
+
+
+  <div class="queue" id="queue">
+
+    <div class="empty">
+      Loading shutdown requests...
+    </div>
+
+  </div>
+
+
+  <!-- FOOTER -->
+
+  <div class="footer">
+
+   
+
+    <br><br>
+
+    Automatic refresh every 5 seconds
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* =====================================
+   CONFIGURATION
+===================================== */
+
+const API_URL = 'https://script.google.com/macros/s/AKfycbwV-XBhALmVT6JGZrNuxmqdK91kVpG0FdzBK-WIGp4w_CeJ6f7IrSyks-gg-nWCmDFh/exec';
+
+const REFRESH_INTERVAL = 5000;
+
+
+/* =====================================
+   GLOBAL VARIABLES
+===================================== */
+
+let loading = false;
+
+/*
+ * Store expanded branches using branch ID
+ * so expanded cards remain open during refresh.
+ */
+
+let expandedRouters = new Set();
+
+let previousBranchIds = new Set();
+
+
+/* =====================================
+   FETCH GOOGLE SHEET DATA
+===================================== */
+
+function fetchQueue() {
+
+  if (loading) return;
+
+  loading = true;
+
+  const callbackName =
+    'handleShutdownResponse';
+
+  const oldScript =
+    document.getElementById('apiScript');
+
+  if (oldScript) {
+    oldScript.remove();
+  }
+
+  window[callbackName] = function(data) {
+
+    loading = false;
+
+    try {
+
+      if (!data || !data.success) {
+
+        showError(
+          data?.message ||
+          'Unable to retrieve shutdown information.'
+        );
+
+        return;
+
+      }
+
+      renderDashboard(data);
+
+    } catch (error) {
+
+      showError(error.message);
+
+    } finally {
+
+      delete window[callbackName];
+
+      const script =
+        document.getElementById('apiScript');
+
+      if (script) {
+        script.remove();
+      }
+
+    }
+
+  };
+
+
+  const script =
+    document.createElement('script');
+
+  script.id = 'apiScript';
+
+  script.src =
+    API_URL +
+    '?action=getStatus&callback=' +
+    callbackName +
+    '&_=' + Date.now();
+
+
+  script.onerror = function() {
+
+    loading = false;
+
+    delete window[callbackName];
+
+    showError(
+      'Connection failed. Retrying automatically.'
+    );
+
+    script.remove();
+
+  };
+
+
+  document.head.appendChild(script);
+
+}
+
+
+/* =====================================
+   RENDER DASHBOARD
+===================================== */
+
+function renderDashboard(data) {
+
+  const records = data.records || [];
+
+  /* SUMMARY */
+
+  document.getElementById('total').textContent =
+    data.total;
+
+  document.getElementById('confirmed').textContent =
+    data.confirmed;
+
+  document.getElementById('pending').textContent =
+    data.pending;
+
+  document.getElementById('eta').textContent =
+    formatDuration(
+      data.estimatedPendingSeconds
+    );
+
+
+  /* COMPLETION */
+
+  const percent = data.total
+    ? Math.round(
+        data.confirmed / data.total * 100
+      )
+    : 0;
+
+  document.getElementById('percentage').textContent =
+    percent + '%';
+
+  document.getElementById('progress').style.width =
+    percent + '%';
+
+
+  /* LAST UPDATED */
+
+  document.getElementById('lastUpdated').textContent =
+    data.updatedAt ||
+    new Date().toLocaleTimeString();
+
+
+  const queue =
+    document.getElementById('queue');
+
+
+  if (!records.length) {
+
+    queue.innerHTML =
+      '<div class="empty">No shutdown requests found.</div>';
+
+    previousBranchIds.clear();
+
+    expandedRouters.clear();
+
+    return;
+
+  }
+
+
+  /* Remove expansion state for removed branches */
+
+  const currentBranchIds = new Set(
+    records.map(r => String(r.branchId))
+  );
+
+  expandedRouters.forEach(id => {
+
+    if (!currentBranchIds.has(id)) {
+      expandedRouters.delete(id);
+    }
+
+  });
+
+
+  previousBranchIds = currentBranchIds;
+
+
+  /* BUILD ROUTER CARDS */
+
+  queue.innerHTML = records.map((r, index) => {
+
+    const branchId = String(r.branchId);
+
+    const isConfirmed = r.confirmed;
+
+    const className = isConfirmed
+      ? 'router-unit confirmed'
+      : 'router-unit pending';
+
+    const status = isConfirmed
+      ? 'SHUTDOWN CONFIRMED'
+      : 'SHUTDOWN PENDING';
+
+
+    const isExpanded =
+      expandedRouters.has(branchId);
+
+
+    const estimate = isConfirmed
+
+      ? 'Device shutdown confirmation received.'
+
+      : 'Queue position: ' +
+        r.queuePosition +
+        ' · Estimated wait: ' +
+        formatDuration(r.estimatedSeconds);
+
+
+    return `
+
+      <div class="${className}">
+
+        <!-- ROUTER ICON BUTTON -->
+
+        <button
+
+          type="button"
+
+          class="router-icon-btn"
+
+          aria-expanded="${isExpanded}"
+
+          aria-label="View details for ${escapeHTML(branchId)}"
+
+          onclick="toggleRouter(this)"
+
+          data-branch="${escapeHTML(branchId)}"
+
+          data-target="routerDetails${index}">
+
+
+          <!-- ROUTER SHAPE -->
+
+          <div class="router-device">
+
+            <div class="router-body">
+
+              <span class="router-light"></span>
+
+              <span class="router-light"></span>
+
+              <span class="router-light"></span>
+
+              <span class="router-light"></span>
+
+            </div>
+
+          </div>
+
+
+          <!-- BRANCH ID -->
+
+          <div class="router-label">
+
+            ${escapeHTML(branchId)}
+
+          </div>
+
+
+          <!-- STATUS -->
+
+          <div class="router-status">
+
+            ${status}
+
+          </div>
+
+
+          <div class="router-hint">
+
+            ${isExpanded
+              ? 'Click to hide details ▲'
+              : 'Click router to view details ▼'}
+
+          </div>
+
+        </button>
+
+
+        <!-- EXPANDED DEVICE DETAILS -->
+
+        <div
+
+          class="router-details"
+
+          id="routerDetails${index}"
+
+          ${isExpanded ? '' : 'hidden'}>
+
+
+          <div class="details">
+
+
+            <div class="detail">
+
+              <small>Device Type</small>
+
+              <strong>
+                ${escapeHTML(r.deviceType || '-')}
+              </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+              <small>Serial Number</small>
+
+              <strong>
+                ${escapeHTML(r.serialNo || '-')}
+              </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+              <small>Request Date</small>
+
+              <strong>
+                ${escapeHTML(r.requestDate || '-')}
+              </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+              <small>Request Time</small>
+
+              <strong>
+                ${escapeHTML(r.requestTime || '-')}
+              </strong>
+
+            </div>
+
+
+          </div>
+
+
+          <!-- ESTIMATED TIME -->
+
+          <div class="estimate">
+
+            ${estimate}
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    `;
+
+  }).join('');
+
+}
+
+
+/* =====================================
+   EXPAND / COLLAPSE ROUTER
+===================================== */
+
+function toggleRouter(button) {
+
+  const branchId = button.dataset.branch;
+
+  const targetId = button.dataset.target;
+
+  const details =
+    document.getElementById(targetId);
+
+  if (!details) return;
+
+
+  if (details.hidden) {
+
+    details.hidden = false;
+
+    expandedRouters.add(branchId);
+
+    button.setAttribute(
+      'aria-expanded',
+      'true'
+    );
+
+    button.querySelector(
+      '.router-hint'
+    ).textContent =
+      'Click to hide details ▲';
+
+  } else {
+
+    details.hidden = true;
+
+    expandedRouters.delete(branchId);
+
+    button.setAttribute(
+      'aria-expanded',
+      'false'
+    );
+
+    button.querySelector(
+      '.router-hint'
+    ).textContent =
+      'Click router to view details ▼';
+
+  }
+
+}
+
+
+/* =====================================
+   FORMAT TIME
+===================================== */
+
+function formatDuration(seconds) {
+
+  seconds = Number(seconds) || 0;
+
+  if (seconds < 60) {
+
+    return seconds + ' sec';
+
+  }
+
+  const minutes =
+    Math.floor(seconds / 60);
+
+  const remaining =
+    seconds % 60;
+
+  return remaining
+
+    ? minutes + ' min ' +
+      remaining + ' sec'
+
+    : minutes + ' min';
+
+}
+
+
+/* =====================================
+   HTML ESCAPE
+===================================== */
+
+function escapeHTML(value) {
+
+  return String(value ?? '').replace(
+    /[&<>"']/g,
+
+    char => ({
+
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+
+    })[char]
+
+  );
+
+}
+
+
+/* =====================================
+   ERROR HANDLING
+===================================== */
+
+function showError(message) {
+
+  document.getElementById('queue').innerHTML =
+
+    '<div class="error">' +
+
+    escapeHTML(message) +
+
+    '</div>';
+
+}
+
+
+/* =====================================
+   INITIAL LOAD
+===================================== */
+
+fetchQueue();
+
+
+/* =====================================
+   AUTO REFRESH
+===================================== */
+
+setInterval(
+
+  fetchQueue,
+
+  REFRESH_INTERVAL
+
+);
+
+</script>
+
+</body>
+
+</html>

@@ -104,6 +104,14 @@
                 <div id="queueInfo" class="mt-3 text-danger fw-bold small" role="status" aria-live="polite">
                     Checking current request queue...
                 </div>
+                <div class="mt-2">
+                    <a href="device-remote-shutdown-que.html"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="bi bi-router"></i>
+                        View Current Shutdown Queue
+                    </a>
+                </div>
                 <div id="checkingInfo" class="mt-2">
                     <small class="text-muted">Checking every 5 seconds...</small>
                 </div>
@@ -128,6 +136,12 @@
 // ============================================================
 
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxO9nOoDbwouU5YgXsiw_XlBB528Xlp03kdCvMvf8rdG1viWLn2M4yQVthlW93dSmncFg/exec";
+
+// Monitoring dashboard is hosted in the same directory as this request page.
+const SHUTDOWN_QUEUE_URL = new URL(
+    'device-remote-shutdown-que.html',
+    window.location.href
+).href;
 
 const INSTALL_SHEET_ID = "1HvCqLHC8IyllKskBXX1MtMfjQMGUyhMP7KuTuJxDhmU";
 const INSTALL_SHEET_NAME = "Installation Status";
@@ -526,7 +540,19 @@ async function submitShutdownRequest() {
         Swal.fire({
             icon: 'info',
             title: 'Request Already Submitted',
-            text: 'A shutdown request has already been submitted from this branch today. Another request is not allowed.',
+            html: `
+                <p>
+                    A shutdown request has already been submitted
+                    from this branch today. Another request is not allowed.
+                </p>
+                <a href="${SHUTDOWN_QUEUE_URL}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-primary mt-3">
+                    <i class="bi bi-router"></i>
+                    View Current Shutdown Queue
+                </a>
+            `,
             confirmButtonColor: '#0b2b4a'
         });
         return;
@@ -556,7 +582,20 @@ async function submitShutdownRequest() {
         Swal.fire({
             icon: 'warning',
             title: 'Request Already Exists',
-            html: 'A shutdown request for this branch has already been recorded today, whether pending or confirmed. <strong>You cannot submit another request today.</strong>',
+            html: `
+                <p>
+                    A shutdown request for this branch has already
+                    been recorded today, whether pending or confirmed.
+                    <strong>You cannot submit another request today.</strong>
+                </p>
+                <a href="${SHUTDOWN_QUEUE_URL}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-primary mt-3">
+                    <i class="bi bi-router"></i>
+                    View Current Shutdown Queue
+                </a>
+            `,
             confirmButtonColor: '#0b2b4a'
         });
         return;
