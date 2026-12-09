@@ -108,6 +108,17 @@ window.HELP_MENU = [
     contentType: "HTML",
     file: "help/ManageEngine-Linux-SOP.htm"
   },
+     {
+    topicId: "Trend-Micro-XDR-Solution",
+    mainMenu: "TrendMicro XDR",
+    subMenu: " Introduction",
+    topicTitle: "Trend Micro XDR – Strengthening Cybersecurity Across the Department",
+    mainOrder: 1,
+    subOrder: 1,
+    topicOrder: 9,
+    contentType: "HTML",
+    file: "help/trendmicro-xdr-solution.html"
+  },
    {
     topicId: "renaming-PC",
     mainMenu: "IT Support & Administration",
@@ -115,7 +126,7 @@ window.HELP_MENU = [
     topicTitle: "How to Rename a Windows and Linux PC – Step-by-Step Guide",
     mainOrder: 1,
     subOrder: 1,
-    topicOrder: 9,
+    topicOrder: 10,
     contentType: "HTML",
     file: "help/renaming-your-pc.html"
   },
