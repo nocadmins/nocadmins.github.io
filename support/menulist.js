@@ -119,6 +119,28 @@ window.HELP_MENU = [
     contentType: "HTML",
     file: "help/trendmicro-xdr-solution.html"
   },
+  {
+    topicId: "Trend-Micro-XDR-agent-ubuntu",
+    mainMenu: "TrendMicro XDR",
+    subMenu: " Agent Installation",
+    topicTitle: "XDR Agent for Ubuntu",
+    mainOrder: 1,
+    subOrder: 1,
+    topicOrder: 10,
+    contentType: "HTML",
+    file: "help/trendmicro-xdr-agent-installation-ubuntu.html"
+  },
+    {
+    topicId: "Trend-Micro-XDR-agent-windows",
+    mainMenu: "TrendMicro XDR",
+    subMenu: " Agent Installation",
+    topicTitle: "XDR Agent for windows",
+    mainOrder: 1,
+    subOrder: 1,
+    topicOrder: 11,
+    contentType: "HTML",
+    file: "help/trendmicro-xdr-agent-installation-windows.html"
+  },
    {
     topicId: "renaming-PC",
     mainMenu: "IT Support & Administration",
@@ -126,7 +148,7 @@ window.HELP_MENU = [
     topicTitle: "How to Rename a Windows and Linux PC – Step-by-Step Guide",
     mainOrder: 1,
     subOrder: 1,
-    topicOrder: 10,
+    topicOrder: 12,
     contentType: "HTML",
     file: "help/renaming-your-pc.html"
   },
