@@ -74,6 +74,17 @@ window.HELP_MENU = [
     contentType: "HTML",
     file: "help/treasury-sdwan-troubleshoot-guide.html"
   },
+  {
+    topicId: "Network Shifting Checklist - Treasury Branches",
+    mainMenu: "SDWAN",
+    subMenu: "Network Shifting",
+    topicTitle: "Guidance for shifting-SDWAN-network-devices",
+    mainOrder: 1,
+    subOrder: 2,
+    topicOrder: 6,
+    contentType: "HTML",
+    file: "help/shifting-of-SDWAN-network-devices.html"
+  },
    {
     topicId: "ManageEngine-installation-instruction",
     mainMenu: "ManageEngine",
@@ -81,7 +92,7 @@ window.HELP_MENU = [
     topicTitle: "ManageEngine-Installation-Instructions",
     mainOrder: 1,
     subOrder: 1,
-    topicOrder: 6,
+    topicOrder: 7,
     contentType: "HTML",
     file: "help/mamage-engine--installation-instruction.html"
   },
@@ -92,7 +103,7 @@ window.HELP_MENU = [
     topicTitle: "ManageEngine-Windows-SOP",
     mainOrder: 1,
     subOrder: 1,
-    topicOrder: 7,
+    topicOrder: 8,
     contentType: "HTML",
     file: "help/ManageEngine-Windows-SOP.htm"
   },
@@ -104,7 +115,7 @@ window.HELP_MENU = [
     topicTitle: "ManageEngine-Linux-SOP",
     mainOrder: 1,
     subOrder: 1,
-    topicOrder: 8,
+    topicOrder: 9,
     contentType: "HTML",
     file: "help/ManageEngine-Linux-SOP.htm"
   },
@@ -115,7 +126,7 @@ window.HELP_MENU = [
     topicTitle: "Trend Micro XDR – Strengthening Cybersecurity Across the Department",
     mainOrder: 1,
     subOrder: 1,
-    topicOrder: 9,
+    topicOrder: 10,
     contentType: "HTML",
     file: "help/trendmicro-xdr-solution.html"
   },
@@ -126,7 +137,7 @@ window.HELP_MENU = [
     topicTitle: "XDR Agent for Ubuntu",
     mainOrder: 1,
     subOrder: 1,
-    topicOrder: 10,
+    topicOrder: 11,
     contentType: "HTML",
     file: "help/trendmicro-xdr-agent-installation-ubuntu.html"
   },
@@ -137,7 +148,7 @@ window.HELP_MENU = [
     topicTitle: "XDR Agent for windows",
     mainOrder: 1,
     subOrder: 1,
-    topicOrder: 11,
+    topicOrder: 12,
     contentType: "HTML",
     file: "help/trendmicro-xdr-agent-installation-windows.html"
   },
@@ -148,7 +159,7 @@ window.HELP_MENU = [
     topicTitle: "How to Rename a Windows and Linux PC – Step-by-Step Guide",
     mainOrder: 1,
     subOrder: 1,
-    topicOrder: 12,
+    topicOrder: 13,
     contentType: "HTML",
     file: "help/renaming-your-pc.html"
   },

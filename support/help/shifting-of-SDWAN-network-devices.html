@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Shifting Checklist - Treasury Branches</title>
+</head>
+
+<body style="margin:0;  font-family:Arial, Helvetica, sans-serif; color:#334155;">
+
+<div style="max-width:100%; margin:0 auto; background-color:#ffffff; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden;">
+
+    <!-- Header -->
+   
+
+    <!-- Introduction -->
+
+
+    <div style="padding:25px 30px 10px;">
+         <h2 style="margin:0; font-size:25px; line-height:1.4; color:blue;">
+            Network Shifting Checklist
+        </h2>
+        <p style="margin:8px 0 0; font-size:14px; color:#000">
+            Standard Operating Guidelines for Safe Network Equipment Relocation
+        </p>
+        <p style="font-size:14px; line-height:1.8; margin:0;">
+            To ensure a smooth and safe relocation of network equipment at Treasury
+            branches, all concerned personnel are requested to strictly follow
+            the below checklist and guidelines during the network shifting process.
+        </p>
+    </div>
+
+    <div style="padding:10px 30px 25px;">
+
+        <!-- Section 1 -->
+        <div style="margin-bottom:25px; border:1px solid #dbeafe; border-radius:8px; overflow:hidden;">
+            <div style="background-color:#eff6ff; padding:13px 16px; border-bottom:1px solid #dbeafe;">
+                <h3 style="margin:0; font-size:16px; color:#1d4ed8;">
+                    01. Verify and Label Network Connections
+                </h3>
+            </div>
+            <div style="padding:16px;">
+                <p style="font-size:14px; line-height:1.7; margin:0 0 15px;">
+                    Before disconnecting any network equipment, ensure that all
+                    devices and their corresponding connections are properly
+                    identified and labelled as follows:
+                </p>
+
+                <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                    <tr style="background-color:#f8fafc;">
+                        <td style="padding:12px; border:1px solid #e2e8f0; width:28%;">
+                            <strong>WAN 1</strong><br>
+                            <span style="color:#64748b;">BSNL MPLS</span>
+                        </td>
+                        <td style="padding:12px; border:1px solid #e2e8f0;">
+                            Modem connected to
+                            <span style="display:inline-block; background-color:#dbeafe; color:#1d4ed8; padding:4px 9px; border-radius:4px; font-weight:bold;">
+                                FatPipe Port 2
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:12px; border:1px solid #e2e8f0;">
+                            <strong>WAN 2</strong><br>
+                            <span style="color:#64748b;">RailTel / BSNL VPNoFTTH</span>
+                        </td>
+                        <td style="padding:12px; border:1px solid #e2e8f0;">
+                            Modem connected to
+                            <span style="display:inline-block; background-color:#dbeafe; color:#1d4ed8; padding:4px 9px; border-radius:4px; font-weight:bold;">
+                                FatPipe Port 3
+                            </span>
+                            <p style="margin:8px 0 0; line-height:1.6;">
+                                Verify the service type using the configuration path below.
+                            </p>
+                        </td>
+                    </tr>
+                    <tr style="background-color:#f8fafc;">
+                        <td style="padding:12px; border:1px solid #e2e8f0;">
+                            <strong>LAN</strong><br>
+                            <span style="color:#64748b;">Main / Distribution Switch</span>
+                        </td>
+                        <td style="padding:12px; border:1px solid #e2e8f0;">
+                            Switch connection to
+                            <span style="display:inline-block; background-color:#dbeafe; color:#1d4ed8; padding:4px 9px; border-radius:4px; font-weight:bold;">
+                                FatPipe Port 1
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="margin-top:15px; padding:13px; background-color:#f1f5f9; border-left:4px solid #64748b; border-radius:4px;">
+                    <p style="font-size:12px; font-weight:bold; color:#475569; margin:0 0 7px;">
+                        WAN 2 SERVICE TYPE – CONFIGURATION PATH
+                    </p>
+                    <p style="font-size:12px; line-height:1.8; color:#334155; margin:0;">
+                        NOC Admin &gt; SDWAN &gt; Treasury SDWAN Details
+                        &gt; WAN 2 Configuration Details &gt; Type of Service
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2 -->
+        <div style="margin-bottom:25px; border:1px solid #fecaca; border-radius:8px; overflow:hidden;">
+            <div style="background-color:#fef2f2; padding:13px 16px; border-bottom:1px solid #fecaca;">
+                <h3 style="margin:0; font-size:16px; color:#b91c1c;">
+                    02. Inform DoT NOC Before Disconnecting Equipment
+                </h3>
+            </div>
+            <div style="padding:16px;">
+                <div style="background-color:#fff1f2; border:1px solid #fda4af; border-radius:6px; padding:13px; margin-bottom:14px;">
+                    <p style="margin:0; font-size:14px; line-height:1.7; color:#9f1239; font-weight:bold;">
+                        IMPORTANT SAFETY INSTRUCTION
+                    </p>
+                    <p style="margin:6px 0 0; font-size:13px; line-height:1.7; color:#881337;">
+                        Before unplugging the FatPipe device, inform DoT NOC and
+                        request them to remotely shut down the device. Do not
+                        disconnect the device until confirmation is received
+                        from NOC, as improper disconnection may cause damage.
+                    </p>
+                </div>
+
+                <ul style="font-size:14px; line-height:1.9; padding-left:20px; margin:0;">
+                    <li>Inform DoT NOC and request remote shutdown of the FatPipe device.</li>
+                    <li>Wait for confirmation from NOC before disconnecting the equipment.</li>
+                    <li>After confirmation, safely disconnect the FatPipe device from the network rack.</li>
+                    <li>
+                        Before unplugging the cables, take clear photographs of
+                        the existing network setup, including WAN 1 and WAN 2
+                        modems, cable connections and respective port numbers.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 3 -->
+        <div style="margin-bottom:25px; border:1px solid #e2e8f0; border-radius:8px; overflow:hidden;">
+            <div style="background-color:#f8fafc; padding:13px 16px; border-bottom:1px solid #e2e8f0;">
+                <h3 style="margin:0; font-size:16px; color:#334155;">
+                    03. Clean and Safely Relocate the Equipment
+                </h3>
+            </div>
+            <div style="padding:16px;">
+                <ul style="font-size:14px; line-height:1.9; padding-left:20px; margin:0;">
+                    <li>Ensure that the devices are free from dust and other external particles.</li>
+                    <li>Handle all network devices carefully during the relocation process.</li>
+                    <li>Transport the equipment safely to the new location, avoiding physical damage.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 4 -->
+        <div style="margin-bottom:25px; border:1px solid #bbf7d0; border-radius:8px; overflow:hidden;">
+            <div style="background-color:#f0fdf4; padding:13px 16px; border-bottom:1px solid #bbf7d0;">
+                <h3 style="margin:0; font-size:16px; color:#15803d;">
+                    04. Reinstall and Reconnect the Equipment
+                </h3>
+            </div>
+            <div style="padding:16px;">
+                <ul style="font-size:14px; line-height:1.9; padding-left:20px; margin:0 0 14px;">
+                    <li>Securely install the network devices at the new location.</li>
+                    <li>Connect the WAN modems and FatPipe device to the new UPS power supply points.</li>
+                    <li>Reconnect all network cables according to the original configuration.</li>
+                    <li>Ensure that all power and network connections are properly secured.</li>
+                </ul>
+
+                <div style="background-color:#f0fdf4; border:1px solid #bbf7d0; border-radius:6px; padding:14px;">
+                    <p style="font-size:13px; color:#166534; font-weight:bold; margin:0 0 12px;">
+                        NETWORK CONNECTION REFERENCE
+                    </p>
+                    <p style="font-size:13px; margin:8px 0;">
+                        WAN 1 Modem
+                        <span style="color:#64748b;">&rarr;</span>
+                        <strong style="color:#166534;">FatPipe Port 2</strong>
+                    </p>
+                    <p style="font-size:13px; margin:8px 0;">
+                        WAN 2 Modem
+                        <span style="color:#64748b;">&rarr;</span>
+                        <strong style="color:#166534;">FatPipe Port 3</strong>
+                    </p>
+                    <p style="font-size:13px; margin:8px 0 0;">
+                        LAN from Main/Distribution Switch
+                        <span style="color:#64748b;">&rarr;</span>
+                        <strong style="color:#166534;">FatPipe Port 1</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5 -->
+        <div style="margin-bottom:25px; border:1px solid #c7d2fe; border-radius:8px; overflow:hidden;">
+            <div style="background-color:#eef2ff; padding:13px 16px; border-bottom:1px solid #c7d2fe;">
+                <h3 style="margin:0; font-size:16px; color:#4338ca;">
+                    05. Verify Network Connectivity and Troubleshoot
+                </h3>
+            </div>
+            <div style="padding:16px;">
+                <p style="font-size:14px; line-height:1.7; margin:0 0 12px;">
+                    After completing the installation, verify network connectivity.
+                    If network connectivity is unavailable, troubleshoot by
+                    pinging the Treasury branch's gateway IP address.
+                </p>
+
+                <div style="background-color:#f1f5f9; border-left:4px solid #6366f1; border-radius:4px; padding:13px; margin-bottom:14px;">
+                    <p style="font-size:12px; font-weight:bold; color:#4338ca; margin:0 0 7px;">
+                        HOW TO FIND THE GATEWAY IP ADDRESS
+                    </p>
+                    <p style="font-size:12px; line-height:1.8; margin:0; color:#334155;">
+                        NOC Admin &gt; SDWAN &gt; Treasury SDWAN Details
+                        &gt; FatPipe Device Configuration Details
+                        &gt; FatPipe Device IP (Gateway)
+                    </p>
+                </div>
+
+                <p style="font-size:13px; margin:0 0 7px; font-weight:bold; color:#334155;">
+                    Connectivity Test
+                </p>
+                <div style="background-color:#0f172a; color:#86efac; padding:13px 15px; border-radius:6px; font-family:Consolas, 'Courier New', monospace; font-size:13px;">
+                    ping &lt;Gateway_IP_Address&gt;
+                </div>
+
+                <p style="font-size:14px; line-height:1.7; margin:13px 0 0;">
+                    If connectivity is still unavailable after the initial checks,
+                    coordinate with DoT NOC for further troubleshooting and
+                    restoration of services.
+                </p>
+            </div>
+        </div>
+
+        <!-- Important Instructions -->
+        <div style="background-color:#123b65; border-radius:8px; padding:20px; color:#ffffff;">
+            <h3 style="font-size:17px; margin:0 0 12px; color:#ffffff;">
+                Important Instructions
+            </h3>
+            <p style="font-size:13px; line-height:1.8; margin:0; color:#e0f2fe;">
+                All Treasury branches are requested to strictly adhere to the
+                above procedures, particularly the requirement to obtain
+                confirmation from DoT NOC before disconnecting the FatPipe device.
+            </p>
+            <p style="font-size:13px; line-height:1.8; margin:12px 0 0; color:#e0f2fe;">
+                Proper labelling, photographic documentation of existing
+                connections, and careful reconnection at the new location
+                are essential to avoid network configuration errors and
+                service interruptions.
+            </p>
+        </div>
+
+        <!-- Footer -->
+       
+
+    </div>
+
+    <!-- Bottom Footer -->
+    <div style="background-color:#f8fafc; border-top:1px solid #e2e8f0; padding:13px 20px; text-align:center;">
+        <p style="font-size:11px; color:#94a3b8; margin:0;">
+            Treasury Branches | Network Shifting Guidelines
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>
