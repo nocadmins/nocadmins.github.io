@@ -75,7 +75,7 @@ window.HELP_MENU = [
     file: "help/treasury-sdwan-troubleshoot-guide.html"
   },
   {
-    topicId: "Network Shifting Checklist - Treasury Branches",
+    topicId: "Network-Shifting-Checklist-Treasury-Branches",
     mainMenu: "SDWAN",
     subMenu: "Network Shifting",
     topicTitle: "Guidance for shifting-SDWAN-network-devices",
