@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Help and documentation portal">
+  <!-- Ask browsers to revalidate the page; configure server cache headers as well when possible. -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Help Centre</title>
 
   <!-- Modern, readable font with system fallbacks -->
@@ -11,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" type="" href="stylesheet.css">
+    <link rel="stylesheet" href="./stylesheet.css">
   <!-- Optional DOCX preview library. PDF files use the browser's built-in viewer. -->
   <script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.6/dist/docx-preview.min.js"></script>
 
@@ -21,13 +25,13 @@
 <body>
   <header class="topbar">
     <a class="brand" href="./index.html" aria-label="Help Centre home">
-	<img src="https://profile.mgovcloud.in/file?fs=thumb&amp;ID=2109903&amp;nps=404&amp;allowCORP=true" style="width: 50px; height:50px;">
+	<img src="https://profile.mgovcloud.in/file?fs=thumb&amp;ID=2109903&amp;nps=404&amp;allowCORP=true" alt="Department logo" style="width: 50px; height:50px;">
       <!--<span class="brand-mark">NOC</span>-->
       <span>NOC HELP CENTRE<small>Knowledge & Support Portal</small></span>
     </a>
     <nav class="top-actions" aria-label="Top navigation">
       <a href="./help/troubleshoot.html" id="resourcesLink" target="_blank" rel="noopener">Trouble Shoot</a>
-      <a href="./help/contact.html" id="contactLink"target="_blank">Contact us</a>
+      <a href="./help/contact.html" id="contactLink" target="_blank" rel="noopener">Contact us</a>
       <a class="get-started" href="#articleTitle" id="getStartedLink"
          style="background:#e52329;color:white;padding:9px 18px;font-weight:700">Get started</a>
     </nav>
@@ -95,7 +99,8 @@
   <div class="scrim" id="scrim"></div>
 
   <!-- Local menu configuration: edit menulist.js to update topics and document links. -->
-  <script src="./menulist.js"></script>
+  <!-- Change this version value whenever menulist.js is updated. This refreshes cached mobile/desktop copies. -->
+  <script src="./menulist.js?v=20261211-01"></script>
 
   <script>
     /* =========================================================
@@ -501,7 +506,7 @@
 
       let response;
       try {
-        response = await fetch(url);
+        response = await fetch(url, { cache: "no-cache" });
       } catch (_) {
         throw new Error("Unable to fetch this DOCX file. External DOCX hosting must allow CORS; consider hosting it in this site's help folder.");
       }
