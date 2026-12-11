@@ -69,7 +69,7 @@ window.HELP_MENU = [
     subMenu: " Troubleshoot",
     topicTitle: "SDWAN Troubleshooting Guide",
     mainOrder: 1,
-    subOrder: 2,
+    subOrder: 1,
     topicOrder: 5,
     contentType: "HTML",
     file: "help/treasury-sdwan-troubleshoot-guide.html"
@@ -80,7 +80,7 @@ window.HELP_MENU = [
     subMenu: "Network Shifting",
     topicTitle: "Guidance for shifting-SDWAN-network-devices",
     mainOrder: 1,
-    subOrder: 2,
+    subOrder: 1,
     topicOrder: 6,
     contentType: "HTML",
     file: "help/shifting-of-SDWAN-network-devices.html"
