@@ -4,46 +4,58 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Help and documentation portal">
-  <!-- Ask browsers to revalidate the page; configure server cache headers as well when possible. -->
+
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
+
   <title>Help Centre</title>
 
-  <!-- Modern, readable font with system fallbacks -->
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./stylesheet.css">
-  <!-- Optional DOCX preview library. PDF files use the browser's built-in viewer. -->
+
+  <link rel="stylesheet" href="./stylesheet.css">
+
   <script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.6/dist/docx-preview.min.js"></script>
 
- 
 </head>
 
 <body>
+
   <header class="topbar">
     <a class="brand" href="./index.html" aria-label="Help Centre home">
-	<img src="https://profile.mgovcloud.in/file?fs=thumb&amp;ID=2109903&amp;nps=404&amp;allowCORP=true" alt="Department logo" style="width: 50px; height:50px;">
-      <!--<span class="brand-mark">NOC</span>-->
-      <span>NOC HELP CENTRE<small>Knowledge & Support Portal</small></span>
+      <img src="https://profile.mgovcloud.in/file?fs=thumb&amp;ID=2109903&amp;nps=404&amp;allowCORP=true"
+           alt="Department logo"
+           style="width: 50px; height:50px;">
+      <span>NOC HELP CENTRE
+        <small>Knowledge & Support Portal</small>
+      </span>
     </a>
+
     <nav class="top-actions" aria-label="Top navigation">
       <a href="./help/troubleshoot.html" id="resourcesLink" target="_blank" rel="noopener">Trouble Shoot</a>
       <a href="./help/contact.html" id="contactLink" target="_blank" rel="noopener">Contact us</a>
       <a class="get-started" href="#articleTitle" id="getStartedLink"
-         style="background:#e52329;color:white;padding:9px 18px;font-weight:700">Get started</a>
+         style="background:#e52329;color:white;padding:9px 18px;font-weight:700">
+         Get started
+      </a>
     </nav>
   </header>
 
   <div class="layout">
+
     <aside class="left-sidebar" id="leftSidebar" aria-label="Help topics">
       <div class="sidebar-heading">Help topics</div>
+
       <div class="search-wrap">
-        <input id="topicSearch" type="search" placeholder="Search help topics..." autocomplete="off">
+        <input id="topicSearch" type="search"
+               placeholder="Search help topics..."
+               autocomplete="off">
         <span class="search-icon" aria-hidden="true">⌕</span>
       </div>
+
       <nav id="sidebarNavigation">
         <div class="status">Loading help topics...</div>
       </nav>
@@ -51,6 +63,7 @@
 
     <main class="main-area">
       <div class="main-inner">
+
         <div class="mobile-tools">
           <button type="button" id="openSidebar">☰ Topics</button>
           <button type="button" id="openToc">☷ Contents</button>
@@ -58,30 +71,42 @@
 
         <div class="content-toolbar">
           <div class="breadcrumbs" id="breadcrumbs">Help Centre</div>
-          <input class="article-search" id="articleSearch" type="search"
-                 placeholder="Search this page..." aria-label="Search within this page">
+
+          <input class="article-search"
+                 id="articleSearch"
+                 type="search"
+                 placeholder="Search..."
+                 aria-label="Search within this page">
         </div>
 
         <h1 class="article-title" id="articleTitle">Help Centre</h1>
-        <p class="article-meta" id="articleMeta">Select a topic from the left menu.</p>
+
+        <p class="article-meta" id="articleMeta">
+          Select a topic from the left menu.
+        </p>
 
         <article class="article-content" id="articleContent" aria-live="polite">
           <div class="status">Loading documentation...</div>
         </article>
 
         <nav class="bottom-nav" aria-label="Topic navigation">
+
           <div class="nav-card previous">
             <span class="nav-caption">Previous</span>
             <button class="prev-next" id="previousTopic" type="button" disabled>
-              <span aria-hidden="true">←</span><span id="previousTitle">Previous topic</span>
+              <span aria-hidden="true">←</span>
+              <span id="previousTitle">Previous topic</span>
             </button>
           </div>
+
           <div class="nav-card next">
             <span class="nav-caption">Up next</span>
             <button class="prev-next" id="nextTopic" type="button" disabled>
-              <span id="nextTitle">Next topic</span><span aria-hidden="true">→</span>
+              <span id="nextTitle">Next topic</span>
+              <span aria-hidden="true">→</span>
             </button>
           </div>
+
         </nav>
       </div>
     </main>
@@ -89,17 +114,25 @@
     <aside class="right-sidebar" id="rightSidebar" aria-label="Table of contents">
       <div class="toc-sticky">
         <h2 class="toc-title">Table of contents</h2>
+
         <ol class="toc-list" id="tocList">
           <li class="toc-empty">Headings will appear here.</li>
         </ol>
       </div>
     </aside>
+
   </div>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollToTop"
+          type="button"
+          aria-label="Scroll to top"
+          title="Scroll to top">
+    ↑
+  </button>
 
   <div class="scrim" id="scrim"></div>
 
-  <!-- Local menu configuration: edit menulist.js to update topics and document links. -->
-  <!-- Change this version value whenever menulist.js is updated. This refreshes cached mobile/desktop copies. -->
   <script src="./menulist.js?v=20261211-01"></script>
 
   <script>
@@ -108,8 +141,6 @@
        ========================================================= */
 
     const HELP_CONFIG = {
-      // All relative document paths are resolved from this index.html.
-      // Example: "help/email/huge-attachments.html"
       DEFAULT_DOCUMENT_FOLDER: "help/"
     };
 
@@ -119,6 +150,7 @@
     let currentHeadings = [];
 
     const $ = selector => document.querySelector(selector);
+
 
     /* =========================================================
        INITIALIZATION
@@ -139,24 +171,31 @@
         if (!allTopics.length) {
           $("#sidebarNavigation").innerHTML =
             '<div class="empty-search">No help topics have been configured.</div>';
+
           $("#articleContent").innerHTML =
             '<div class="status">Add topics to menulist.js to get started.</div>';
+
           return;
         }
 
         renderSidebar();
 
         const requestedId = new URLSearchParams(location.search).get("topic");
-        const initialTopic = allTopics.find(t => t.topicId === requestedId) || allTopics[0];
+
+        const initialTopic =
+          allTopics.find(t => t.topicId === requestedId) || allTopics[0];
 
         await openTopic(initialTopic.topicId, false);
+
       } catch (error) {
         showError(error.message);
       }
     }
 
+
     function normalizeMenu(menu) {
       return menu.map((item, index) => {
+
         const topic = {
           topicId: String(item.topicId || item.id || `topic-${index + 1}`),
           mainMenu: String(item.mainMenu || "General"),
@@ -176,11 +215,14 @@
         if (!topic.contentType) {
           const cleanUrl = topic.file.split("?")[0].split("#")[0];
           const extension = cleanUrl.split(".").pop().toUpperCase();
-          topic.contentType = extension === "DOCX" ? "DOCX" :
-                              extension === "PDF" ? "PDF" : "HTML";
+
+          topic.contentType =
+            extension === "DOCX" ? "DOCX" :
+            extension === "PDF" ? "PDF" : "HTML";
         }
 
         return topic;
+
       }).sort((a, b) =>
         a.mainOrder - b.mainOrder ||
         a.subOrder - b.subOrder ||
@@ -188,14 +230,17 @@
       );
     }
 
+
     /* =========================================================
        SIDEBAR: MAIN MENU > SUBMENU > DOCUMENT TITLE
        ========================================================= */
 
     function groupTopics(topics) {
+
       const mainGroups = new Map();
 
       topics.forEach(topic => {
+
         const mainName = topic.mainMenu || "General";
 
         if (!mainGroups.has(mainName)) {
@@ -218,6 +263,7 @@
         }
 
         main.submenus.get(subName).topics.push(topic);
+
       });
 
       return [...mainGroups.values()]
@@ -229,26 +275,37 @@
         }));
     }
 
+
     function renderSidebar(filterText = "") {
+
       const nav = $("#sidebarNavigation");
       const normalized = filterText.trim().toLowerCase();
       const groups = groupTopics(allTopics);
+
       let html = "";
 
       groups.forEach((main, mainIndex) => {
+
         const matchingSubmenus = [];
 
         main.submenus.forEach(sub => {
+
           const matchingTopics = sub.topics.filter(topic => {
+
             const searchable = [
-              topic.mainMenu, topic.subMenu, topic.topicTitle, topic.topicId
+              topic.mainMenu,
+              topic.subMenu,
+              topic.topicTitle,
+              topic.topicId
             ].join(" ").toLowerCase();
+
             return !normalized || searchable.includes(normalized);
           });
 
           if (matchingTopics.length) {
             matchingSubmenus.push({ ...sub, topics: matchingTopics });
           }
+
         });
 
         if (!matchingSubmenus.length) return;
@@ -256,6 +313,7 @@
         const isCurrentGroup = matchingSubmenus.some(sub =>
           sub.topics.some(t => t.topicId === currentTopicId)
         );
+
         const expanded = !!normalized || isCurrentGroup || mainIndex === 0;
 
         html += `
@@ -269,13 +327,16 @@
         `;
 
         matchingSubmenus.forEach(sub => {
+
           if (sub.name) {
             html += `<div class="subnav-group">
               <div class="subnav-label">${escapeHtml(sub.name)}</div>`;
           }
 
           sub.topics.forEach(topic => {
+
             const active = topic.topicId === currentTopicId;
+
             html += `
               <button type="button"
                 class="topic-button ${active ? "active" : ""}"
@@ -284,49 +345,72 @@
                 ${escapeHtml(topic.topicTitle)}
               </button>
             `;
+
           });
 
           if (sub.name) html += `</div>`;
+
         });
 
         html += `</div></div>`;
+
       });
 
-      nav.innerHTML = html || '<div class="empty-search">No matching topics found.</div>';
+      nav.innerHTML =
+        html || '<div class="empty-search">No matching topics found.</div>';
 
       nav.querySelectorAll(".main-nav-button").forEach(button => {
+
         button.addEventListener("click", () => {
+
           const panel = button.nextElementSibling;
           const willOpen = panel.hidden;
+
           panel.hidden = !willOpen;
+
           button.setAttribute("aria-expanded", String(willOpen));
+
         });
+
       });
 
       nav.querySelectorAll("[data-topic-id]").forEach(button => {
+
         button.addEventListener("click", () => {
+
           openTopic(button.dataset.topicId);
           closeMobilePanels();
+
         });
+
       });
+
     }
+
 
     /* =========================================================
        OPEN DOCUMENT
        ========================================================= */
 
     async function openTopic(topicId, updateUrl = true) {
+
       const topic = allTopics.find(t => t.topicId === topicId);
+
       if (!topic) return;
 
       currentTopicId = topicId;
       currentTopicData = topic;
 
-      // Re-render the navigation so the current document is highlighted.
       renderSidebar($("#topicSearch").value);
 
       $("#articleTitle").textContent = topic.topicTitle;
+
+      // DYNAMIC BROWSER TAB TITLE
+      // Set the selected document/topic title as the HTML page title.
+      document.title = topic.topicTitle + " | NOC HELP CENTRE";
+
       $("#articleMeta").textContent = "Loading document...";
+
       $("#breadcrumbs").innerHTML =
         `${escapeHtml(topic.mainMenu || "Help Centre")}` +
         (topic.subMenu ? ` <span>›</span> ${escapeHtml(topic.subMenu)}` : "") +
@@ -334,13 +418,19 @@
 
       $("#articleContent").innerHTML =
         '<div class="status">Loading document...</div>';
-      $("#tocList").innerHTML = '<li class="toc-empty">Loading contents...</li>';
+
+      $("#tocList").innerHTML =
+        '<li class="toc-empty">Loading contents...</li>';
 
       if (updateUrl) {
+
         const url = new URL(location.href);
+
         url.searchParams.set("topic", topicId);
         url.hash = "";
+
         history.pushState({ topicId }, "", url);
+
       }
 
       renderPreviousNext(
@@ -349,7 +439,9 @@
       );
 
       try {
+
         const contentUrl = resolveContentUrl(topic.file);
+
         await renderDocument(contentUrl, topic.contentType);
 
         if (currentTopicId !== topicId) return;
@@ -358,23 +450,39 @@
           topic.mainMenu + (topic.subMenu ? "  /  " + topic.subMenu : "");
 
         buildTableOfContents();
+
         $("#articleContent").scrollTop = 0;
-        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+
       } catch (error) {
+
         if (currentTopicId !== topicId) return;
+
         $("#articleMeta").textContent = "Document unavailable";
+
         $("#articleContent").innerHTML =
           `<div class="status error">${escapeHtml(error.message)}</div>`;
-        $("#tocList").innerHTML = '<li class="toc-empty">No headings available.</li>';
+
+        $("#tocList").innerHTML =
+          '<li class="toc-empty">No headings available.</li>';
+
       }
+
     }
 
+
     function resolveContentUrl(filePath) {
-      if (!filePath) throw new Error("No document filename or URL is configured.");
+
+      if (!filePath) {
+        throw new Error("No document filename or URL is configured.");
+      }
 
       const value = String(filePath).trim();
 
-      // Absolute external links are allowed. Relative paths are resolved from index.html.
       if (/^https?:\/\//i.test(value)) return value;
 
       if (/^(javascript:|data:|file:)/i.test(value)) {
@@ -382,63 +490,88 @@
       }
 
       const cleanPath = value.replace(/^\.?\//, "");
+
       if (cleanPath.split(/[\\/]/).includes("..")) {
         throw new Error("Invalid relative document path.");
       }
 
       return new URL(cleanPath, document.baseURI).href;
+
     }
+
 
     /* =========================================================
        DOCUMENT RENDERERS
        ========================================================= */
 
     async function renderDocument(url, type) {
+
       const container = $("#articleContent");
       const extension = String(type || "").toUpperCase();
 
       if (extension === "PDF") {
+
         container.innerHTML = "";
+
         const iframe = document.createElement("iframe");
+
         iframe.className = "pdf-frame";
         iframe.title = "Help document PDF";
         iframe.src = url;
+
         container.appendChild(iframe);
+
         $("#articleMeta").textContent = "PDF document";
+
         return;
       }
 
       if (extension === "DOCX") {
+
         await renderDocx(url, container);
+
         $("#articleMeta").textContent = "Word document";
+
         return;
       }
 
       await renderHtmlDocument(url, container);
+
       $("#articleMeta").textContent = "HTML document";
+
     }
 
+
     async function renderHtmlDocument(url, container) {
+
       let response;
 
       try {
+
         response = await fetch(url, { cache: "no-cache" });
+
       } catch (error) {
-        // A remote HTML host may not permit cross-origin fetch (CORS).
-        // Display it in an iframe instead; its internal headings cannot
-        // be read by this page because of browser same-origin security.
+
         if (isExternalUrl(url)) {
+
           container.innerHTML = "";
+
           const iframe = document.createElement("iframe");
+
           iframe.className = "pdf-frame";
           iframe.title = "External help document";
           iframe.src = url;
+
           container.appendChild(iframe);
+
           $("#tocList").innerHTML =
             '<li class="toc-empty">Contents are unavailable for this external page.</li>';
+
           return;
         }
+
         throw new Error("Unable to fetch the HTML document. Check the file path.");
+
       }
 
       if (!response.ok) {
@@ -446,38 +579,58 @@
       }
 
       const source = await response.text();
+
       const parsed = new DOMParser().parseFromString(source, "text/html");
 
-      // Remove scripts and active embedded content from imported HTML.
-      parsed.querySelectorAll("script, iframe, object, embed, form, base").forEach(el => el.remove());
+      parsed.querySelectorAll(
+        "script, iframe, object, embed, form, base"
+      ).forEach(el => el.remove());
 
       const root = parsed.body || parsed.documentElement;
 
       root.querySelectorAll("*").forEach(el => {
+
         [...el.attributes].forEach(attr => {
+
           const name = attr.name.toLowerCase();
           const value = attr.value.trim();
 
           if (name.startsWith("on")) {
+
             el.removeAttribute(attr.name);
+
           } else if (
             ["href", "src", "action", "formaction", "xlink:href"].includes(name) &&
             /^\s*javascript:/i.test(value)
           ) {
+
             el.removeAttribute(attr.name);
-          } else if (["src", "href"].includes(name) && value &&
-                     !value.startsWith("#") &&
-                     !/^(data:|blob:|https?:|mailto:|tel:)/i.test(value)) {
+
+          } else if (
+            ["src", "href"].includes(name) &&
+            value &&
+            !value.startsWith("#") &&
+            !/^(data:|blob:|https?:|mailto:|tel:)/i.test(value)
+          ) {
+
             try {
+
               el.setAttribute(attr.name, new URL(value, url).href);
+
             } catch (_) {
+
               el.removeAttribute(attr.name);
+
             }
+
           }
+
         });
+
       });
 
       const articleRoot = root.querySelector("article, main") || root;
+
       const fragment = document.createDocumentFragment();
 
       [...articleRoot.childNodes].forEach(node => {
@@ -489,26 +642,37 @@
       if (!container.childNodes.length) {
         container.innerHTML = "<p>This help document is empty.</p>";
       }
+
     }
 
+
     function isExternalUrl(url) {
+
       try {
         return new URL(url).origin !== location.origin;
       } catch (_) {
         return false;
       }
+
     }
 
+
     async function renderDocx(url, container) {
+
       if (!window.docx || typeof window.docx.renderAsync !== "function") {
         throw new Error("DOCX preview library did not load. Check your internet connection.");
       }
 
       let response;
+
       try {
+
         response = await fetch(url, { cache: "no-cache" });
+
       } catch (_) {
+
         throw new Error("Unable to fetch this DOCX file. External DOCX hosting must allow CORS; consider hosting it in this site's help folder.");
+
       }
 
       if (!response.ok) {
@@ -516,7 +680,9 @@
       }
 
       const blob = await response.blob();
-      container.innerHTML = '<div class="docx-container" id="docxPreview"></div>';
+
+      container.innerHTML =
+        '<div class="docx-container" id="docxPreview"></div>';
 
       await window.docx.renderAsync(
         blob,
@@ -531,22 +697,31 @@
           breakPages: true
         }
       );
+
     }
 
+
     /* =========================================================
-       TABLE OF CONTENTS: H1 + H2 IN DOCUMENT ORDER
+       TABLE OF CONTENTS: H1 + H2
        ========================================================= */
 
     function buildTableOfContents() {
+
       const article = $("#articleContent");
+
       const headings = [...article.querySelectorAll("h1, h2")];
+
       const toc = $("#tocList");
 
       currentHeadings = headings.map((heading, index) => {
+
         if (!heading.id) {
+
           heading.id = "help-heading-" + index + "-" +
             heading.textContent.trim().toLowerCase()
-              .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/^-|-$/g, "");
+
         }
 
         return {
@@ -554,64 +729,108 @@
           text: heading.textContent.trim(),
           level: heading.tagName.toLowerCase()
         };
+
       }).filter(item => item.text);
 
       if (!currentHeadings.length) {
-        toc.innerHTML = '<li class="toc-empty">No H1 or H2 headings in this document.</li>';
+
+        toc.innerHTML =
+          '<li class="toc-empty">No H1 or H2 headings in this document.</li>';
+
         return;
       }
 
       toc.innerHTML = currentHeadings.map(item => `
+
         <li class="${item.level === "h2" ? "level-2" : "level-1"}">
+
           <a href="#${escapeAttribute(item.id)}"
              data-heading-id="${escapeAttribute(item.id)}">
+
             ${escapeHtml(item.text)}
+
           </a>
+
         </li>
+
       `).join("");
 
       toc.querySelectorAll("a").forEach(link => {
+
         link.addEventListener("click", event => {
+
           event.preventDefault();
+
           const target = document.getElementById(link.dataset.headingId);
+
           if (target) {
-            target.scrollIntoView({ behavior: "smooth", block: "start" });
-            history.replaceState(history.state, "", "#" + encodeURIComponent(target.id));
+
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start"
+            });
+
+            history.replaceState(
+              history.state,
+              "",
+              "#" + encodeURIComponent(target.id)
+            );
+
           }
+
           closeMobilePanels();
+
         });
+
       });
+
     }
+
 
     /* =========================================================
        PREVIOUS / NEXT TOPIC
        ========================================================= */
 
     function renderPreviousNext(previous, next) {
+
       const prevButton = $("#previousTopic");
       const nextButton = $("#nextTopic");
 
       prevButton.disabled = !previous;
       nextButton.disabled = !next;
 
-      $("#previousTitle").textContent = previous ? previous.topicTitle : "Previous topic";
-      $("#nextTitle").textContent = next ? next.topicTitle : "Next topic";
+      $("#previousTitle").textContent =
+        previous ? previous.topicTitle : "Previous topic";
 
-      prevButton.onclick = previous ? () => openTopic(previous.topicId) : null;
-      nextButton.onclick = next ? () => openTopic(next.topicId) : null;
+      $("#nextTitle").textContent =
+        next ? next.topicTitle : "Next topic";
+
+      prevButton.onclick =
+        previous ? () => openTopic(previous.topicId) : null;
+
+      nextButton.onclick =
+        next ? () => openTopic(next.topicId) : null;
+
     }
+
 
     /* =========================================================
        SEARCH AND INTERFACE EVENTS
        ========================================================= */
 
     function bindInterfaceEvents() {
+
       $("#topicSearch").addEventListener("input", event => {
         renderSidebar(event.target.value);
       });
 
+
+      /* ARTICLE SEARCH */
+
       $("#articleSearch").addEventListener("input", event => {
+
         const term = event.target.value.trim();
+
         const article = $("#articleContent");
 
         article.querySelectorAll("mark.help-search-mark").forEach(mark => {
@@ -621,112 +840,243 @@
         if (!term) return;
 
         const walker = document.createTreeWalker(
-          article, NodeFilter.SHOW_TEXT, {
+          article,
+          NodeFilter.SHOW_TEXT,
+          {
             acceptNode(node) {
-              if (!node.nodeValue.trim() ||
-                  node.parentElement.closest("script, style, mark, iframe, pre, code")) {
+
+              if (
+                !node.nodeValue.trim() ||
+                node.parentElement.closest("script, style, mark, iframe, pre, code")
+              ) {
                 return NodeFilter.FILTER_REJECT;
               }
+
               return NodeFilter.FILTER_ACCEPT;
+
             }
           }
         );
 
         const nodes = [];
-        while (walker.nextNode()) nodes.push(walker.currentNode);
+
+        while (walker.nextNode()) {
+          nodes.push(walker.currentNode);
+        }
 
         const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
         const regex = new RegExp(escaped, "gi");
 
         nodes.forEach(node => {
+
           if (!regex.test(node.nodeValue)) return;
+
           regex.lastIndex = 0;
 
           const fragment = document.createDocumentFragment();
+
           let lastIndex = 0;
 
           node.nodeValue.replace(regex, (match, offset) => {
-            fragment.appendChild(document.createTextNode(node.nodeValue.slice(lastIndex, offset)));
+
+            fragment.appendChild(
+              document.createTextNode(node.nodeValue.slice(lastIndex, offset))
+            );
+
             const mark = document.createElement("mark");
+
             mark.className = "help-search-mark";
             mark.textContent = match;
+
             fragment.appendChild(mark);
+
             lastIndex = offset + match.length;
+
             return match;
+
           });
 
-          fragment.appendChild(document.createTextNode(node.nodeValue.slice(lastIndex)));
+          fragment.appendChild(
+            document.createTextNode(node.nodeValue.slice(lastIndex))
+          );
+
           node.parentNode.replaceChild(fragment, node);
+
         });
 
-        const firstMatch = article.querySelector("mark.help-search-mark");
-        if (firstMatch) firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
+        const firstMatch =
+          article.querySelector("mark.help-search-mark");
+
+        if (firstMatch) {
+          firstMatch.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+          });
+        }
+
       });
+
+
+      /* MOBILE NAVIGATION */
 
       $("#openSidebar").addEventListener("click", () => {
+
         document.body.classList.remove("show-toc");
+
         document.body.classList.toggle("show-left");
+
       });
 
+
       $("#openToc").addEventListener("click", () => {
+
         document.body.classList.remove("show-left");
+
         document.body.classList.toggle("show-toc");
+
       });
+
 
       $("#scrim").addEventListener("click", closeMobilePanels);
 
+
+      /* BROWSER BACK / FORWARD */
+
       window.addEventListener("popstate", async () => {
+
         const id = new URLSearchParams(location.search).get("topic");
+
         if (id && allTopics.some(t => t.topicId === id)) {
+
           await openTopic(id, false);
+
         } else if (!id && allTopics.length) {
+
           await openTopic(allTopics[0].topicId, false);
+
         }
+
       });
 
-      // Header links use their href destinations normally. The Get Started
-      // action opens the first available help topic in the main content area.
+
+      /* GET STARTED */
+
       $("#getStartedLink").addEventListener("click", async event => {
+
         event.preventDefault();
+
         if (allTopics.length) {
+
           await openTopic(allTopics[0].topicId);
-          $("#articleTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+
+          $("#articleTitle").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+
         } else {
-          $("#sidebarNavigation").scrollIntoView({ behavior: "smooth", block: "start" });
+
+          $("#sidebarNavigation").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+
         }
+
       });
+
+
+      /* =========================================================
+         SCROLL TO TOP BUTTON
+         ========================================================= */
+
+      const scrollButton = $("#scrollToTop");
+
+      // Show button when page is scrolled down.
+      window.addEventListener("scroll", () => {
+
+        if (window.scrollY > 250) {
+
+          scrollButton.classList.add("show");
+
+        } else {
+
+          scrollButton.classList.remove("show");
+
+        }
+
+      }, { passive: true });
+
+
+      // Scroll smoothly to the top when clicked.
+      scrollButton.addEventListener("click", () => {
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+
+      });
+
     }
+
+
+    /* =========================================================
+       CLOSE MOBILE PANELS
+       ========================================================= */
 
     function closeMobilePanels() {
+
       document.body.classList.remove("show-left", "show-toc");
+
     }
+
 
     /* =========================================================
        UTILITIES
        ========================================================= */
 
     function escapeHtml(value) {
+
       return String(value ?? "").replace(/[&<>"']/g, char => ({
+
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#39;"
+
       })[char]);
+
     }
+
 
     function escapeAttribute(value) {
+
       return escapeHtml(value);
+
     }
 
+
     function showError(message) {
+
       $("#sidebarNavigation").innerHTML =
         `<div class="status error">${escapeHtml(message)}</div>`;
+
       $("#articleContent").innerHTML =
         `<div class="status error">${escapeHtml(message)}</div>`;
+
       $("#articleTitle").textContent = "Unable to load Help Centre";
+
       $("#articleMeta").textContent = "Please check menulist.js.";
+
+      document.title = "Help Centre | NOC HELP CENTRE";
+
     }
+
   </script>
+
 </body>
 </html>
+```

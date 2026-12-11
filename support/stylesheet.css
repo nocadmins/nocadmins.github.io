@@ -499,3 +499,52 @@
       .bottom-nav { gap: 12px; padding-top: 42px; }
       .prev-next { font-size: 14px; }
     }
+ #scrollToTop {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 46px;
+      height: 46px;
+      background-color: #e52329;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 27px;
+      font-weight: bold;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.20);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      z-index: 9999;
+    }
+
+    #scrollToTop.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    #scrollToTop:hover {
+      background-color: #bd171d;
+      transform: translateY(-3px);
+    }
+
+    #scrollToTop:focus-visible {
+      outline: 3px solid #222;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      #scrollToTop {
+        bottom: 18px;
+        right: 18px;
+        width: 42px;
+        height: 42px;
+      }
+    }

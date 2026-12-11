@@ -184,4 +184,5 @@ window.HELP_MENU = [
     contentType: "HTML",
     file: "help/renaming-your-pc.html"
   }
-];
+
+ ];
