@@ -37,6 +37,7 @@ window.HELP_MENU = [
     contentType: "HTML",
     file: "help/Branch_Location_Network_Devices_and_Configuration_Guide.htm"
   },
+
   {
     topicId: "Check List for SDWAN Migration",
     mainMenu: "SDWAN",
@@ -48,6 +49,7 @@ window.HELP_MENU = [
     contentType: "HTML",
     file: "help/Treasury-SDWAN-Migration-Check-List.htm"
   },
+
   {
     topicId: "Juniper Configuration",
     mainMenu: "SDWAN",
@@ -59,6 +61,7 @@ window.HELP_MENU = [
     contentType: "HTML",
     file: "help/Juniper-configuration.htm"
   },
+
   {
     topicId: "FatPipe Configuration",
     mainMenu: "SDWAN",
@@ -70,6 +73,7 @@ window.HELP_MENU = [
     contentType: "HTML",
     file: "help/device-configuration.html"
   },
+
   {
     topicId: "Treasury-Network-Troubleshooting-Guide",
     mainMenu: "SDWAN",
@@ -81,6 +85,7 @@ window.HELP_MENU = [
     contentType: "HTML",
     file: "help/treasury-sdwan-troubleshoot-guide.html"
   },
+
   {
     topicId: "Network-Shifting-Checklist-Treasury-Branches",
     mainMenu: "SDWAN",
@@ -105,6 +110,7 @@ window.HELP_MENU = [
     contentType: "HTML",
     file: "help/mamage-engine--installation-instruction.html"
   },
+
   {
     topicId: "ManageEngine-SOP",
     mainMenu: "ManageEngine",
@@ -116,6 +122,7 @@ window.HELP_MENU = [
     contentType: "HTML",
     file: "help/ManageEngine-Windows-SOP.htm"
   },
+
   {
     topicId: "ManageEngine-SOP2",
     mainMenu: "ManageEngine",
@@ -140,6 +147,7 @@ window.HELP_MENU = [
     contentType: "HTML",
     file: "help/trendmicro-xdr-solution.html"
   },
+
   {
     topicId: "Trend-Micro-XDR-agent-ubuntu",
     mainMenu: "TrendMicro XDR",
@@ -151,6 +159,7 @@ window.HELP_MENU = [
     contentType: "HTML",
     file: "help/trendmicro-xdr-agent-installation-ubuntu.html"
   },
+
   {
     topicId: "Trend-Micro-XDR-agent-windows",
     mainMenu: "TrendMicro XDR",
