@@ -183,6 +183,29 @@ window.HELP_MENU = [
     topicOrder: 1,
     contentType: "HTML",
     file: "help/renaming-your-pc.html"
-  }
+  },
 
- ];
+  {
+    topicId: "ultraviewer in windows  PC",
+    mainMenu: "IT Support & Administration",
+    subMenu: "Install Ultra Viewer in windows PC",
+    topicTitle: "How to Install UltraViewer in Windows – Step-by-Step Guide",
+    mainOrder: 5,
+    subOrder: 2,
+    topicOrder: 2,
+    contentType: "HTML",
+    file: "help/Install-UltraViewer-in-Windows – Step-by-Step-Guide.html"
+  },
+
+  {
+    topicId: "How to Install AnyDesk in Ubuntu",
+    mainMenu: "IT Support & Administration",
+    subMenu: "Install AnyDesk in Ubuntu /Linux",
+    topicTitle: "How to Install AnyDesk in Ubuntu Linux – Step-by-Step Guide",
+    mainOrder: 5,
+    subOrder: 3,
+    topicOrder: 2,
+    contentType: "HTML",
+    file: "help/Install-AnyDesk-in-Ubuntu-Linux – Step-by-Step Guide.html"
+  }
+];
