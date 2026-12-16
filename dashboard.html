@@ -1,0 +1,1345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Treasury Branch Dashboard">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>Treasury Branch Dashboard</title>
+
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="css/buttons.bootstrap5.min.css">
+
+    <style>
+        :root {
+            --primary: #2457a7;
+            --primary-dark: #173e7c;
+            --text: #263449;
+            --muted: #718096;
+            --border: #e7edf5;
+            --card-bg: #ffffff;
+            --soft-bg: #f5f8fc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+            padding: 0;
+            background: transparent !important;
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .dashboard-container {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 auto;
+            padding: 18px 20px 30px;
+        }
+
+        /* Loading section */
+
+        #loadingSection {
+            width: 100%;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 14px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .loading-spinner {
+            width: 42px;
+            height: 42px;
+            border: 4px solid #e5edf8;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        #loadingMessage {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        #errorSection {
+            display: none;
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 22px;
+            border: 1px solid #f1c7c7;
+            border-radius: 12px;
+            background: #fff8f8;
+            color: #9b3030;
+            text-align: center;
+        }
+
+        #errorSection i {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Main dashboard */
+
+        #dashboardContent {
+            display: none;
+            width: 100%;
+        }
+
+        /* Welcome section */
+
+        .welcome-section {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 125px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            border-radius: 17px;
+            background: linear-gradient(120deg, #173e7c, #2868bd);
+            color: #ffffff;
+            box-shadow: 0 8px 22px rgba(28, 73, 132, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .welcome-section::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            right: 70px;
+            top: -120px;
+            pointer-events: none;
+        }
+
+        .welcome-text {
+            position: relative;
+            z-index: 1;
+            min-width: 0;
+        }
+
+        .welcome-label {
+            display: block;
+            margin-bottom: 7px;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .welcome-title {
+            margin: 0;
+            color: #ffffff;
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 700;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+        }
+
+        .welcome-subtitle {
+            margin-top: 6px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+        }
+
+        .refresh-button {
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 17px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.13);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .refresh-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+        }
+
+        .refresh-button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        /* Category cards */
+
+        #categoriesContainer {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .category-card {
+            width: 100%;
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--card-bg);
+            box-shadow: 0 4px 16px rgba(31, 56, 88, 0.045);
+        }
+
+        .category-header {
+            min-height: 66px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(90deg, #f8faff, #ffffff);
+        }
+
+        .category-title-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .category-icon {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: #eaf1ff;
+            color: var(--primary);
+            font-size: 19px;
+        }
+
+        .category-title {
+            margin: 0;
+            color: #263c5a;
+            font-size: 17px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .category-count {
+            flex-shrink: 0;
+            min-width: 30px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #eaf1ff;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .category-body {
+            width: 100%;
+            padding: 18px 20px 20px;
+        }
+
+        /* DataTables */
+
+        .table-responsive {
+            width: 100%;
+        }
+
+        table.dataTable {
+            width: 100% !important;
+            border-collapse: collapse !important;
+        }
+
+        table.dataTable thead th {
+            padding: 12px 13px !important;
+            border-bottom: 1px solid #e3eaf3 !important;
+            background: #f5f8fc;
+            color: #53657c;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        table.dataTable tbody td {
+            padding: 13px !important;
+            border-bottom: 1px solid #edf1f6;
+            color: #3e4d60;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        table.dataTable tbody tr:hover {
+            background: #f8fbff !important;
+        }
+
+        .serial-cell {
+            width: 55px;
+            color: #7b899b !important;
+            text-align: center;
+        }
+
+        .subject-cell {
+            min-width: 160px;
+            color: #244e88 !important;
+            font-weight: 650;
+        }
+
+        .description-cell {
+            min-width: 200px;
+            max-width: 420px;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.55;
+        }
+
+        .date-cell {
+            white-space: nowrap;
+            color: #69788b !important;
+        }
+
+        .view-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border: 1px solid #cbdaf0;
+            border-radius: 7px;
+            background: #f1f6ff;
+            color: #2457a7;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .view-button:hover {
+            border-color: #2457a7;
+            background: #e5efff;
+            color: #173e7c;
+        }
+
+        /* DataTables controls */
+
+        .dataTables_wrapper .dataTables_length,
+        .dataTables_wrapper .dataTables_filter {
+            margin-bottom: 14px;
+            color: #68788c;
+            font-size: 12px;
+        }
+
+        .dataTables_wrapper .dataTables_filter {
+            text-align: right;
+        }
+
+        .dataTables_wrapper .dataTables_filter input {
+            min-width: 170px;
+            margin-left: 7px;
+            padding: 7px 10px;
+            border: 1px solid #dce4ef;
+            border-radius: 7px;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .dataTables_wrapper .dataTables_filter input:focus {
+            border-color: #7fa5df;
+            box-shadow: 0 0 0 3px rgba(36, 87, 167, 0.08);
+        }
+
+        .dataTables_wrapper .dataTables_length select {
+            margin: 0 5px;
+            padding: 5px 7px;
+            border: 1px solid #dce4ef;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .dataTables_wrapper .dataTables_info {
+            padding-top: 13px;
+            color: #7b899b;
+            font-size: 12px;
+        }
+
+        .dataTables_wrapper .dataTables_paginate {
+            padding-top: 9px;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            margin: 0 2px;
+            padding: 5px 10px !important;
+            border: 1px solid #e1e8f1 !important;
+            border-radius: 6px !important;
+            background: #ffffff !important;
+            color: #52647b !important;
+            font-size: 12px;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            border-color: var(--primary) !important;
+            background: var(--primary) !important;
+            color: #ffffff !important;
+        }
+
+        .dt-buttons {
+            /*display: flex;*/
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 14px;
+        }
+
+        .dt-buttons .dt-button {
+            padding: 6px 11px !important;
+            border: 1px solid #dce5f0 !important;
+            border-radius: 6px !important;
+            background: #ffffff !important;
+            color: #52647b !important;
+            font-size: 11px !important;
+            transition: 0.2s ease;
+        }
+
+        .dt-buttons .dt-button:hover {
+            border-color: #9ab5dc !important;
+            background: #f1f6ff !important;
+            color: var(--primary) !important;
+        }
+
+        /* Empty states */
+
+        .empty-category {
+            padding: 25px 15px;
+            border: 1px dashed #dce5f0;
+            border-radius: 10px;
+            background: #fafcff;
+            color: #8190a3;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .empty-category i {
+            display: block;
+            margin-bottom: 8px;
+            color: #9aabc0;
+            font-size: 25px;
+        }
+
+        .empty-dashboard {
+            padding: 45px 20px;
+            border: 1px dashed #dce5f0;
+            border-radius: 13px;
+            background: #ffffff;
+            color: #718096;
+            text-align: center;
+        }
+
+        .empty-dashboard i {
+            display: block;
+            margin-bottom: 12px;
+            color: #9aabc0;
+            font-size: 36px;
+        }
+
+        .empty-dashboard h5 {
+            color: #45566d;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .empty-dashboard p {
+            margin: 5px 0 0;
+            font-size: 13px;
+        }
+
+        /* Footer */
+
+        .dashboard-footer {
+            padding: 20px 5px 0;
+            color: #9aa6b5;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 12px 10px 22px;
+            }
+
+            .welcome-section {
+                min-height: 115px;
+                padding: 20px 17px;
+                border-radius: 13px;
+            }
+
+            .welcome-title {
+                font-size: 20px;
+            }
+
+            .refresh-button {
+                padding: 9px 11px;
+                font-size: 12px;
+            }
+
+            .category-header {
+                padding: 13px 14px;
+            }
+
+            .category-body {
+                padding: 14px 12px 16px;
+            }
+
+            .dataTables_wrapper .dataTables_filter {
+                margin-top: 10px;
+                text-align: left;
+            }
+
+            .dataTables_wrapper .dataTables_filter input {
+                width: 65%;
+                min-width: 0;
+            }
+
+            .dt-buttons {
+                margin-top: 5px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-section {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .refresh-button {
+                align-self: flex-start;
+            }
+
+            .category-title {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loading: visible until branch name is retrieved -->
+    <div id="loadingSection">
+        <div class="loading-spinner"></div>
+        <div id="loadingMessage">Loading branch information...</div>
+    </div>
+
+    <!-- Error section -->
+    <div id="errorSection">
+        <i class="bi bi-exclamation-circle"></i>
+        <h5>Unable to load dashboard</h5>
+        <p id="errorMessage">
+            Dashboard information is currently unavailable.
+        </p>
+        <button type="button" class="btn btn-primary btn-sm mt-2"
+                onclick="loadDashboard()">
+            <i class="bi bi-arrow-clockwise"></i> Try Again
+        </button>
+    </div>
+
+    <!-- Main dashboard: hidden until branch name is loaded -->
+    <main id="dashboardContent" class="dashboard-container">
+
+        <!-- Welcome section -->
+        <section class="welcome-section">
+            <div class="welcome-text">
+                <span class="welcome-label">Treasury Branch Dashboard</span>
+                <h1 class="welcome-title">
+                    Welcome, <span id="branchName"></span>
+                </h1>
+                <div class="welcome-subtitle">
+                    Branch information and updates
+                </div>
+            </div>
+
+            <button type="button" id="refreshButton"
+                    class="refresh-button"
+                    onclick="loadDashboard()">
+                <i class="bi bi-arrow-clockwise"></i>
+                Refresh
+            </button>
+        </section>
+
+        <!-- Dynamic category cards -->
+        <section id="categoriesContainer"></section>
+
+        <div class="dashboard-footer">
+            Treasury Branch Dashboard
+        </div>
+
+    </main>
+
+    <!-- Local JavaScript libraries -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/jquery.dataTables.min.js"></script>
+    <script src="js/dataTables.bootstrap5.min.js"></script>
+
+    <script src="js/dataTables.buttons.min.js"></script>
+    <script src="js/buttons.bootstrap5.min.js"></script>
+    <script src="js/jszip.min.js"></script>
+    <script src="js/pdfmake.min.js"></script>
+    <script src="js/vfs_fonts.js"></script>
+    <script src="js/buttons.html5.min.js"></script>
+    <script src="js/buttons.print.min.js"></script>
+
+    <script>
+        /* =====================================================
+           CONFIGURATION
+        ===================================================== */
+
+        const API_URL =
+            "https://script.google.com/macros/s/AKfycbyfuvXj3CoMob6vh0aB9N7J7HMkps0oADBtKyGVt_LXb0V-yZjXh6OPSFjlzR0r3PhZPg/exec";
+
+        let dataTableInstances = [];
+
+        /* =====================================================
+           BRANCH ID DETECTION
+
+           Priority:
+           1. sessionStorage.currentUser.username
+           2. localStorage.currentUser.username
+           3. localStorage.selectedBranch
+        ===================================================== */
+
+        function getBranchFromStorage() {
+
+            let branch = null;
+
+            const sessionUser =
+                sessionStorage.getItem("currentUser");
+
+            if (sessionUser) {
+                try {
+                    const userData = JSON.parse(sessionUser);
+                    branch = userData.username;
+
+                    if (branch) {
+                        return String(branch).trim();
+                    }
+                } catch (e) {
+                    // Continue to next storage source
+                }
+            }
+
+            const localUser =
+                localStorage.getItem("currentUser");
+
+            if (localUser) {
+                try {
+                    const userData = JSON.parse(localUser);
+                    branch = userData.username;
+
+                    if (branch) {
+                        return String(branch).trim();
+                    }
+                } catch (e) {
+                    // Continue to next storage source
+                }
+            }
+
+            const selectedBranch =
+                localStorage.getItem("selectedBranch");
+
+            if (selectedBranch) {
+                branch = selectedBranch;
+
+                if (branch) {
+                    return String(branch).trim();
+                }
+            }
+
+            return null;
+        }
+
+        /* =====================================================
+           HTML ESCAPING
+        ===================================================== */
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(
+                /[&<>"']/g,
+                function (character) {
+                    const replacements = {
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#039;"
+                    };
+
+                    return replacements[character];
+                }
+            );
+        }
+
+        /* =====================================================
+           DATE FORMATTING
+        ===================================================== */
+
+        function formatDate(value) {
+
+            if (!value) {
+                return "-";
+            }
+
+            if (Object.prototype.toString.call(value) ===
+                "[object Date]") {
+                if (!isNaN(value.getTime())) {
+                    return value.toLocaleDateString("en-IN");
+                }
+            }
+
+            const textValue = String(value).trim();
+
+            if (!textValue) {
+                return "-";
+            }
+
+            // Preserve date-only values without timezone shifting.
+            const match = textValue.match(
+                /^(\d{4})-(\d{2})-(\d{2})/
+            );
+
+            if (match) {
+                return match[3] + "-" +
+                       match[2] + "-" +
+                       match[1];
+            }
+
+            return escapeHTML(textValue);
+        }
+
+        /* =====================================================
+           SAFE URL
+        ===================================================== */
+
+        function getSafeURL(url) {
+
+            if (!url) {
+                return "";
+            }
+
+            try {
+                const parsed = new URL(String(url));
+
+                if (
+                    parsed.protocol === "https:" ||
+                    parsed.protocol === "http:"
+                ) {
+                    return parsed.href;
+                }
+
+                return "";
+            } catch (e) {
+                return "";
+            }
+        }
+
+        /* =====================================================
+           JSONP API REQUEST
+        ===================================================== */
+
+        function callAPI(branchId) {
+
+            return new Promise(function (resolve, reject) {
+
+                if (
+                    !API_URL ||
+                    API_URL ===
+                    "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE"
+                ) {
+                    reject(
+                        new Error("Please configure your Apps Script API URL.")
+                    );
+                    return;
+                }
+
+                $.ajax({
+                    url: API_URL,
+                    method: "GET",
+                    dataType: "jsonp",
+                    jsonp: "callback",
+                    data: {
+                        action: "publicData",
+                        branchId: branchId
+                    },
+                    timeout: 30000,
+
+                    success: function (response) {
+                        resolve(response);
+                    },
+
+                    error: function (xhr, status, error) {
+                        reject(
+                            new Error(
+                                "Unable to connect to the dashboard API. " +
+                                (status || error || "")
+                            )
+                        );
+                    }
+                });
+            });
+        }
+
+        /* =====================================================
+           DESTROY EXISTING DATATABLES
+        ===================================================== */
+
+        function destroyDataTables() {
+
+            dataTableInstances.forEach(function (instance) {
+
+                if ($.fn.DataTable.isDataTable(instance)) {
+                    $(instance).DataTable().destroy();
+                }
+            });
+
+            dataTableInstances = [];
+        }
+
+        /* =====================================================
+           CATEGORY ICON
+        ===================================================== */
+
+        function getCategoryIcon(category) {
+
+            const icon = String(
+                category.icon || ""
+            ).trim();
+
+            // Accept only a simple Bootstrap icon class suffix.
+            if (/^[a-z0-9-]+$/i.test(icon)) {
+                return icon;
+            }
+
+            const name = String(
+                category.categoryName || ""
+            ).toLowerCase();
+
+            if (name.includes("notice")) {
+                return "megaphone";
+            }
+
+            if (
+                name.includes("todo") ||
+                name.includes("task")
+            ) {
+                return "list-check";
+            }
+
+            if (name.includes("event")) {
+                return "calendar-event";
+            }
+
+            return "folder2-open";
+        }
+
+        /* =====================================================
+           RENDER CATEGORY CARDS
+        ===================================================== */
+
+        function renderCategories(categories) {
+
+            destroyDataTables();
+
+            const container =
+                document.getElementById("categoriesContainer");
+
+            container.innerHTML = "";
+
+            if (
+                !Array.isArray(categories) ||
+                categories.length === 0
+            ) {
+                container.innerHTML = `
+                    <div class="empty-dashboard">
+                        <i class="bi bi-folder2-open"></i>
+                        <h5>No categories available</h5>
+                        <p>
+                            Dashboard information is not currently available.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            categories.forEach(function (category, index) {
+
+                const categoryName =
+                    escapeHTML(category.categoryName || "Category");
+
+                const icon = escapeHTML(
+                    getCategoryIcon(category)
+                );
+
+                const items = Array.isArray(category.items)
+                    ? category.items
+                    : [];
+
+                const tableId = "categoryTable_" + index;
+
+                let tableHTML = "";
+
+                if (items.length === 0) {
+
+                    tableHTML = `
+                        <div class="empty-category">
+                            <i class="bi bi-inbox"></i>
+                            No records available in this section.
+                        </div>
+                    `;
+
+                } else {
+
+                    tableHTML = `
+                        <div class="table-responsive">
+                            <table id="${tableId}"
+                                   class="table table-hover align-middle category-table">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Sl. No.</th>
+                                        <th>Subject</th>
+                                        <th>Description</th>
+                                        <th>From Date</th>
+                                        <th>To Date</th>
+                                        <th>View</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    ${items.map(function (item) {
+
+                                        const subject = escapeHTML(
+                                            item.subject || "-"
+                                        );
+
+                                        const description = escapeHTML(
+                                            item.description || "-"
+                                        );
+
+                                        const fromDate = formatDate(
+                                            item.fromDate
+                                        );
+
+                                        const toDate = formatDate(
+                                            item.toDate
+                                        );
+
+                                        const safeURL = getSafeURL(
+                                            item.viewURL ||
+                                            item.viewUrl ||
+                                            ""
+                                        );
+
+                                        const viewHTML = safeURL
+                                            ? `<a class="view-button"
+                                                  href="${escapeHTML(safeURL)}"
+                                                  target="_blank"
+                                                  rel="noopener noreferrer">
+                                                    <i class="bi bi-box-arrow-up-right"></i>
+                                                    View
+                                               </a>`
+                                            : `<span class="text-muted">-</span>`;
+
+                                        return `
+                                            <tr>
+                                                <td class="serial-cell"></td>
+                                                <td class="subject-cell">
+                                                    ${subject}
+                                                </td>
+                                                <td class="description-cell">
+                                                    ${description}
+                                                </td>
+                                                <td class="date-cell">
+                                                    ${fromDate}
+                                                </td>
+                                                <td class="date-cell">
+                                                    ${toDate}
+                                                </td>
+                                                <td>${viewHTML}</td>
+                                            </tr>
+                                        `;
+
+                                    }).join("")}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+
+                const cardHTML = `
+                    <div class="category-card">
+
+                        <div class="category-header">
+
+                            <div class="category-title-area">
+                                <div class="category-icon">
+                                    <i class="bi bi-${icon}"></i>
+                                </div>
+
+                                <h2 class="category-title">
+                                    ${categoryName}
+                                </h2>
+                            </div>
+
+                            <span class="category-count">
+                                ${items.length}
+                            </span>
+
+                        </div>
+
+                        <div class="category-body">
+                            ${tableHTML}
+                        </div>
+
+                    </div>
+                `;
+
+                container.insertAdjacentHTML(
+                    "beforeend",
+                    cardHTML
+                );
+
+                if (items.length > 0) {
+                    dataTableInstances.push("#" + tableId);
+                }
+            });
+
+            initializeDataTables();
+        }
+
+        /* =====================================================
+           INITIALIZE DATATABLES
+        ===================================================== */
+
+        function initializeDataTables() {
+
+            if (!$.fn.DataTable) {
+                console.error(
+                    "DataTables library is not available."
+                );
+                return;
+            }
+
+            dataTableInstances.forEach(function (tableSelector) {
+
+                const table = $(tableSelector);
+
+                if (!table.length) {
+                    return;
+                }
+
+                table.DataTable({
+
+                    pageLength: 10,
+
+                    lengthMenu: [
+                        [5, 10, 25, 50, 100, -1],
+                        [5, 10, 25, 50, 100, "All"]
+                    ],
+
+                    ordering: true,
+                    searching: true,
+                    paging: true,
+                    info: true,
+                    autoWidth: false,
+                    responsive: false,
+
+                    order: [],
+
+                    language: {
+                        search: "Search:",
+                        searchPlaceholder: "Search records...",
+                        lengthMenu: "Show _MENU_ entries",
+                        info: "Showing _START_ to _END_ of _TOTAL_ records",
+                        infoEmpty: "No records available",
+                        zeroRecords: "No matching records found",
+                        emptyTable: "No records available",
+                        paginate: {
+                            previous: "Previous",
+                            next: "Next"
+                        }
+                    },
+
+                    dom:
+                        '<"row align-items-center"' +
+                            '<"col-md-6"l>' +
+                            '<"col-md-6"f>' +
+                        '>' +
+                        '<"row"<"col-12"B>>' +
+                        'rt' +
+                        '<"row align-items-center"' +
+                            '<"col-md-6"i>' +
+                            '<"col-md-6"p>' +
+                        '>',
+
+                    buttons: [
+                        {
+                            extend: "copyHtml5",
+                            text: '<i class="bi bi-clipboard"></i> Copy',
+                            titleAttr: "Copy records",
+                            exportOptions: {
+                                columns: [0, 1, 2, 3, 4]
+                            }
+                        },
+                        {
+                            extend: "csvHtml5",
+                            text: '<i class="bi bi-filetype-csv"></i> CSV',
+                            titleAttr: "Export CSV",
+                            exportOptions: {
+                                columns: [0, 1, 2, 3, 4]
+                            }
+                        },
+                        {
+                            extend: "excelHtml5",
+                            text: '<i class="bi bi-file-earmark-excel"></i> Excel',
+                            titleAttr: "Export Excel",
+                            exportOptions: {
+                                columns: [0, 1, 2, 3, 4]
+                            }
+                        },
+                        {
+                            extend: "pdfHtml5",
+                            text: '<i class="bi bi-file-earmark-pdf"></i> PDF',
+                            titleAttr: "Export PDF",
+                            orientation: "landscape",
+                            pageSize: "A4",
+                            exportOptions: {
+                                columns: [0, 1, 2, 3, 4]
+                            }
+                        },
+                        {
+                            extend: "print",
+                            text: '<i class="bi bi-printer"></i> Print',
+                            titleAttr: "Print records",
+                            exportOptions: {
+                                columns: [0, 1, 2, 3, 4]
+                            }
+                        }
+                    ],
+
+                    columnDefs: [
+                        {
+                            targets: 0,
+                            orderable: false,
+                            searchable: false,
+                            className: "serial-cell"
+                        },
+                        {
+                            targets: 5,
+                            orderable: false,
+                            searchable: false
+                        }
+                    ],
+
+                    drawCallback: function () {
+
+                        const api = this.api();
+
+                        const pageInfo = api.page.info();
+
+                        api.column(0, {
+                            page: "current",
+                            search: "applied",
+                            order: "applied"
+                        }).nodes().each(function (cell, index) {
+
+                            cell.innerHTML =
+                                pageInfo.start + index + 1;
+                        });
+                    }
+                });
+            });
+        }
+
+        /* =====================================================
+           SHOW ERROR
+        ===================================================== */
+
+        function showError(message) {
+
+            document.getElementById(
+                "dashboardContent"
+            ).style.display = "none";
+
+            document.getElementById(
+                "loadingSection"
+            ).style.display = "none";
+
+            document.getElementById(
+                "errorMessage"
+            ).textContent = message;
+
+            document.getElementById(
+                "errorSection"
+            ).style.display = "block";
+        }
+
+        /* =====================================================
+           LOAD DASHBOARD
+        ===================================================== */
+
+        async function loadDashboard() {
+
+            const loadingSection =
+                document.getElementById("loadingSection");
+
+            const errorSection =
+                document.getElementById("errorSection");
+
+            const dashboardContent =
+                document.getElementById("dashboardContent");
+
+            const refreshButton =
+                document.getElementById("refreshButton");
+
+            // Hide all dashboard sections until branch data loads.
+            dashboardContent.style.display = "none";
+            errorSection.style.display = "none";
+            loadingSection.style.display = "flex";
+
+            document.getElementById(
+                "loadingMessage"
+            ).textContent = "Loading branch information...";
+
+            if (refreshButton) {
+                refreshButton.disabled = true;
+            }
+
+            try {
+
+                // Identify branch from existing browser storage.
+                const branchId = getBranchFromStorage();
+
+                if (!branchId) {
+                    throw new Error(
+                        "Branch ID was not found. Please sign in again."
+                    );
+                }
+
+                // Call Apps Script API.
+                const response = await callAPI(branchId);
+
+                if (!response) {
+                    throw new Error(
+                        "The dashboard API returned an empty response."
+                    );
+                }
+
+                if (response.success === false) {
+                    throw new Error(
+                        response.message ||
+                        response.error ||
+                        "The dashboard API reported an error."
+                    );
+                }
+
+                const dashboardData =
+                    response.data || response;
+
+                if (!dashboardData.branchName) {
+                    throw new Error(
+                        "Branch name could not be retrieved."
+                    );
+                }
+
+                // Set the branch name before showing the dashboard.
+                document.getElementById(
+                    "branchName"
+                ).textContent = dashboardData.branchName;
+
+                // Render category sections.
+                renderCategories(
+                    dashboardData.categories || []
+                );
+
+                // Only now show the welcome section and all categories.
+                loadingSection.style.display = "none";
+                errorSection.style.display = "none";
+                dashboardContent.style.display = "block";
+
+            } catch (error) {
+
+                console.error(
+                    "Dashboard loading error:",
+                    error
+                );
+
+                showError(
+                    error.message ||
+                    "Dashboard information is not currently available."
+                );
+
+            } finally {
+
+                if (refreshButton) {
+                    refreshButton.disabled = false;
+                }
+            }
+        }
+
+        /* =====================================================
+           PAGE INITIALIZATION
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                // Dashboard remains hidden until successful loading.
+                document.getElementById(
+                    "dashboardContent"
+                ).style.display = "none";
+
+                loadDashboard();
+            }
+        );
+    </script>
+
+</body>
+</html>
