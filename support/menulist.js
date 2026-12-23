@@ -30,9 +30,9 @@ window.HELP_MENU = [
     mainMenu: "Getting Started",
     subMenu: "General Instructions",
     topicTitle: "Guidelines for Ensuring Efficient and Uninterrupted Treasury Network Operations",
-    mainOrder: 6,
-    subOrder: 1,
-    topicOrder: 1,
+    mainOrder: 1,
+    subOrder: 2,
+    topicOrder: 2,
     contentType: "HTML",
     file: "help/Uninterrupted-Treasury-Network"
   },
