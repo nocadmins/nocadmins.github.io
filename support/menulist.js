@@ -25,6 +25,18 @@ window.HELP_MENU = [
     file: "help/noc-helpdesk-introduction.html"
   },
 
+  {
+    topicId: "Uninterrupted-Treasury-Network",
+    mainMenu: "Getting Started",
+    subMenu: "General Instructions",
+    topicTitle: "Guidelines for Ensuring Efficient and Uninterrupted Treasury Network Operations",
+    mainOrder: 6,
+    subOrder: 1,
+    topicOrder: 1,
+    contentType: "HTML",
+    file: "help/Uninterrupted-Treasury-Network"
+  },
+
   // 2. SDWAN
   {
     topicId: "Know your devices",
